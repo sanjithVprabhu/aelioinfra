@@ -1,0 +1,12 @@
+[Unit]
+Description=AelioInfra observability datastore
+Requires=aelioinfra.socket
+After=network.target
+[Service]
+ExecStart=/usr/local/bin/aelioinfra serve --config /etc/aelioinfra/aelioinfra.toml
+User=aelioinfra
+Restart=on-failure
+# Without this socket, a restart refuses connections. Front the process with a proxy that answers 503 and Retry-After: 2 until the new process is ready.
+NoNewPrivileges=true
+[Install]
+WantedBy=multi-user.target

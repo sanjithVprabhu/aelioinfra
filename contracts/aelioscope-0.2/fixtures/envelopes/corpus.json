@@ -1,0 +1,994 @@
+{
+ "note": "Typed values mirror OTLP AnyValue. Every mutation must be rejected with a diagnostic mentioning `field`.",
+ "valid": {
+  "resources": [
+   {
+    "service.name": {
+     "string": "svc"
+    },
+    "service.instance.id": {
+     "string": "abc"
+    },
+    "aelio.schema_version": {
+     "string": "0.2"
+    },
+    "aelio.sdk.name": {
+     "string": "aelio-python"
+    },
+    "aelio.sdk.version": {
+     "string": "0.2.0"
+    },
+    "aelio.sdk.language": {
+     "string": "python"
+    },
+    "aelio.content.capture": {
+     "bool": true
+    },
+    "aelio.redaction.policy": {
+     "string": "default-v1"
+    }
+   }
+  ],
+  "spans": [
+   {
+    "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+    "span_id": "00f067aa0ba902b7",
+    "parent_span_id": "",
+    "start_ns": 1790000000000000000,
+    "end_ns": 1790000000500000000,
+    "status": "UNSET",
+    "attributes": {
+     "aelio.span.kind": {
+      "string": "llm"
+     },
+     "aelio.capture.layer": {
+      "string": "wire"
+     },
+     "aelio.timing.source": {
+      "string": "measured"
+     },
+     "aelio.case.id": {
+      "string": "4bf92f3577b34da6a3ce929d0e0e4736"
+     },
+     "aelio.case.source": {
+      "string": "new"
+     },
+     "aelio.case.confidence": {
+      "double": 1.0
+     },
+     "aelio.capture.partial": {
+      "bool": false
+     },
+     "server.address": {
+      "string": "127.0.0.1"
+     },
+     "http.response.status_code": {
+      "int": 200
+     },
+     "aelio.llm.provider": {
+      "string": "openai_compatible"
+     },
+     "aelio.llm.api": {
+      "string": "openai.chat_completions"
+     },
+     "aelio.llm.request.model": {
+      "string": "mock-weather"
+     },
+     "aelio.llm.request.stream": {
+      "bool": false
+     },
+     "aelio.llm.input.messages": {
+      "array": [
+       {
+        "string": "c_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+       },
+       {
+        "string": "c_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+       }
+      ]
+     },
+     "aelio.llm.output.messages": {
+      "array": [
+       {
+        "string": "c_cccccccccccccccccccccccccccccccc"
+       }
+      ]
+     },
+     "aelio.llm.tool_defs": {
+      "string": "c_dddddddddddddddddddddddddddddddd"
+     },
+     "aelio.llm.finish_reason": {
+      "string": "tool_calls"
+     },
+     "aelio.llm.tool_calls.count": {
+      "int": 2
+     },
+     "aelio.case.chain.self": {
+      "string": "h_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+     },
+     "aelio.usage.status": {
+      "string": "reported"
+     },
+     "aelio.usage.input_tokens": {
+      "int": 60
+     },
+     "aelio.usage.output_tokens": {
+      "int": 20
+     },
+     "aelio.usage.raw": {
+      "string": "{\"completion_tokens\":20,\"prompt_tokens\":60}"
+     }
+    }
+   },
+   {
+    "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+    "span_id": "1111111111111111",
+    "parent_span_id": "",
+    "start_ns": 1790000000500000000,
+    "end_ns": 1790000000600000000,
+    "status": "UNSET",
+    "attributes": {
+     "aelio.span.kind": {
+      "string": "tool"
+     },
+     "aelio.capture.layer": {
+      "string": "wire"
+     },
+     "aelio.timing.source": {
+      "string": "reconstructed"
+     },
+     "aelio.case.id": {
+      "string": "4bf92f3577b34da6a3ce929d0e0e4736"
+     },
+     "aelio.case.source": {
+      "string": "new"
+     },
+     "aelio.case.confidence": {
+      "double": 1.0
+     },
+     "aelio.capture.partial": {
+      "bool": false
+     },
+     "aelio.tool.name": {
+      "string": "get_weather"
+     },
+     "aelio.tool.call_id": {
+      "string": "call_chennai"
+     },
+     "aelio.tool.call.message": {
+      "string": "c_cccccccccccccccccccccccccccccccc"
+     },
+     "aelio.tool.requested_by": {
+      "string": "00f067aa0ba902b7"
+     },
+     "aelio.tool.result.status": {
+      "string": "observed"
+     },
+     "aelio.tool.result.message": {
+      "string": "c_ffffffffffffffffffffffffffffffff"
+     }
+    }
+   }
+  ],
+  "contents": [
+   {
+    "event_name": "aelio.content",
+    "body": {
+     "string": "{\"parts\":[{\"text\":\"hello\",\"type\":\"text\"}],\"role\":\"user\"}"
+    },
+    "attributes": {
+     "aelio.content.hash": {
+      "string": "c_4dec407ec861f93cde88d38e8d718956"
+     },
+     "aelio.content.kind": {
+      "string": "message"
+     },
+     "aelio.content.redacted": {
+      "bool": false
+     },
+     "aelio.content.bytes": {
+      "int": 56
+     },
+     "aelio.schema_version": {
+      "string": "0.2"
+     }
+    }
+   },
+   {
+    "event_name": "aelio.content",
+    "body": {
+     "string": "{\"tools\":[{\"name\":\"get_weather\",\"parameters\":{\"type\":\"object\"}},{\"builtin\":true,\"name\":\"web_search\"}]}"
+    },
+    "attributes": {
+     "aelio.content.hash": {
+      "string": "c_0e6f458777ad6736eafa71348de9968c"
+     },
+     "aelio.content.kind": {
+      "string": "tool_defs"
+     },
+     "aelio.content.redacted": {
+      "bool": false
+     },
+     "aelio.content.bytes": {
+      "int": 102
+     },
+     "aelio.schema_version": {
+      "string": "0.2"
+     }
+    }
+   }
+  ]
+ },
+ "mutations": [
+  {
+   "name": "derived_cost_field",
+   "target": "span",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "attributes",
+    "aelio.cost.usd"
+   ],
+   "value": {
+    "double": 0.1
+   },
+   "field": "aelio.cost"
+  },
+  {
+   "name": "derived_outcome_field",
+   "target": "span",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "attributes",
+    "aelio.outcome.resolved"
+   ],
+   "value": {
+    "bool": true
+   },
+   "field": "aelio.outcome"
+  },
+  {
+   "name": "null_attribute",
+   "target": "span",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "attributes",
+    "aelio.llm.response.id"
+   ],
+   "value": {
+    "null": true
+   },
+   "field": "aelio.llm.response.id"
+  },
+  {
+   "name": "bad_enum",
+   "target": "span",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "attributes",
+    "aelio.llm.finish_reason"
+   ],
+   "value": {
+    "string": "done"
+   },
+   "field": "aelio.llm.finish_reason"
+  },
+  {
+   "name": "negative_token",
+   "target": "span",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "attributes",
+    "aelio.usage.input_tokens"
+   ],
+   "value": {
+    "int": -1
+   },
+   "field": "aelio.usage.input_tokens"
+  },
+  {
+   "name": "bool_token",
+   "target": "span",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "attributes",
+    "aelio.usage.output_tokens"
+   ],
+   "value": {
+    "bool": true
+   },
+   "field": "aelio.usage.output_tokens"
+  },
+  {
+   "name": "double_token",
+   "target": "span",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "attributes",
+    "aelio.usage.output_tokens"
+   ],
+   "value": {
+    "double": 20.0
+   },
+   "field": "aelio.usage.output_tokens"
+  },
+  {
+   "name": "bad_content_hash",
+   "target": "span",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "attributes",
+    "aelio.llm.input.messages"
+   ],
+   "value": {
+    "array": [
+     {
+      "string": "c_xyz"
+     }
+    ]
+   },
+   "field": "aelio.llm.input.messages"
+  },
+  {
+   "name": "trace_case_mismatch",
+   "target": "span",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "attributes",
+    "aelio.case.id"
+   ],
+   "value": {
+    "string": "55555555555555555555555555555555"
+   },
+   "field": "aelio.case.id"
+  },
+  {
+   "name": "has_parent",
+   "target": "span",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "parent_span_id"
+   ],
+   "value": "1234567890abcdef",
+   "field": "parent_span_id"
+  },
+  {
+   "name": "reversed_time",
+   "target": "span",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "end_ns"
+   ],
+   "value": 1789999999000000000,
+   "field": "timestamps"
+  },
+  {
+   "name": "nonstream_ttft",
+   "target": "span",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "attributes",
+    "aelio.llm.ttft_ms"
+   ],
+   "value": {
+    "double": 12.5
+   },
+   "field": "aelio.llm.ttft_ms"
+  },
+  {
+   "name": "absent_usage_with_fields",
+   "target": "span",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "attributes",
+    "aelio.usage.status"
+   ],
+   "value": {
+    "string": "absent"
+   },
+   "field": "aelio.usage"
+  },
+  {
+   "name": "reported_without_raw",
+   "target": "span",
+   "index": 0,
+   "op": "delete",
+   "path": [
+    "attributes",
+    "aelio.usage.raw"
+   ],
+   "value": null,
+   "field": "aelio.usage.raw"
+  },
+  {
+   "name": "noncanonical_usage_raw",
+   "target": "span",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "attributes",
+    "aelio.usage.raw"
+   ],
+   "value": {
+    "string": "{ \"a\": 1 }"
+   },
+   "field": "aelio.usage.raw"
+  },
+  {
+   "name": "success_without_output",
+   "target": "span",
+   "index": 0,
+   "op": "delete",
+   "path": [
+    "attributes",
+    "aelio.llm.output.messages"
+   ],
+   "value": null,
+   "field": "aelio.llm.output.messages"
+  },
+  {
+   "name": "confidence_out_of_range",
+   "target": "span",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "attributes",
+    "aelio.case.confidence"
+   ],
+   "value": {
+    "double": 1.5
+   },
+   "field": "aelio.case.confidence"
+  },
+  {
+   "name": "nan_confidence",
+   "target": "span",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "attributes",
+    "aelio.case.confidence"
+   ],
+   "value": {
+    "double": "NaN"
+   },
+   "field": "aelio.case.confidence"
+  },
+  {
+   "name": "unknown_aelio_field",
+   "target": "span",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "attributes",
+    "aelio.llm.mystery"
+   ],
+   "value": {
+    "string": "x"
+   },
+   "field": "aelio.llm.mystery"
+  },
+  {
+   "name": "retry_attempt_without_source",
+   "target": "span",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "attributes",
+    "aelio.llm.retry.attempt"
+   ],
+   "value": {
+    "int": 1
+   },
+   "field": "aelio.llm.retry"
+  },
+  {
+   "name": "error_without_type",
+   "target": "span",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "status"
+   ],
+   "value": "ERROR",
+   "field": "error.type"
+  },
+  {
+   "name": "partial_without_reason",
+   "target": "span",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "attributes",
+    "aelio.capture.partial"
+   ],
+   "value": {
+    "bool": true
+   },
+   "field": "aelio.capture"
+  },
+  {
+   "name": "zero_trace",
+   "target": "span",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "trace_id"
+   ],
+   "value": "00000000000000000000000000000000",
+   "field": "trace_id"
+  },
+  {
+   "name": "uppercase_span",
+   "target": "span",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "span_id"
+   ],
+   "value": "00F067AA0BA902B7",
+   "field": "span_id"
+  },
+  {
+   "name": "mixed_array",
+   "target": "span",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "attributes",
+    "aelio.llm.input.messages"
+   ],
+   "value": {
+    "array": [
+     {
+      "string": "c_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     },
+     {
+      "int": 1
+     }
+    ]
+   },
+   "field": "aelio.llm.input.messages"
+  },
+  {
+   "name": "reserved_user_hash",
+   "target": "span",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "attributes",
+    "aelio.user.hash"
+   ],
+   "value": {
+    "string": "u"
+   },
+   "field": "aelio.user.hash"
+  },
+  {
+   "name": "tool_field_on_llm",
+   "target": "span",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "attributes",
+    "aelio.tool.name"
+   ],
+   "value": {
+    "string": "x"
+   },
+   "field": "aelio.tool.name"
+  },
+  {
+   "name": "missing_required_model",
+   "target": "span",
+   "index": 0,
+   "op": "delete",
+   "path": [
+    "attributes",
+    "aelio.llm.request.model"
+   ],
+   "value": null,
+   "field": "aelio.llm.request.model"
+  },
+  {
+   "name": "case_key_not_explicit",
+   "target": "span",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "attributes",
+    "aelio.case.key"
+   ],
+   "value": {
+    "string": "k"
+   },
+   "field": "aelio.case.key"
+  },
+  {
+   "name": "tool_observed_without_result",
+   "target": "span",
+   "index": 1,
+   "op": "delete",
+   "path": [
+    "attributes",
+    "aelio.tool.result.message"
+   ],
+   "value": null,
+   "field": "aelio.tool.result.message"
+  },
+  {
+   "name": "tool_not_observed_with_result",
+   "target": "span",
+   "index": 1,
+   "op": "set",
+   "path": [
+    "attributes",
+    "aelio.tool.result.status"
+   ],
+   "value": {
+    "string": "not_observed"
+   },
+   "field": "aelio.tool.result"
+  },
+  {
+   "name": "tool_measured_timing",
+   "target": "span",
+   "index": 1,
+   "op": "set",
+   "path": [
+    "attributes",
+    "aelio.timing.source"
+   ],
+   "value": {
+    "string": "measured"
+   },
+   "field": "aelio.timing.source"
+  },
+  {
+   "name": "tool_bad_requested_by",
+   "target": "span",
+   "index": 1,
+   "op": "set",
+   "path": [
+    "attributes",
+    "aelio.tool.requested_by"
+   ],
+   "value": {
+    "string": "xyz"
+   },
+   "field": "aelio.tool.requested_by"
+  },
+  {
+   "name": "tool_is_error_unset",
+   "target": "span",
+   "index": 1,
+   "op": "set",
+   "path": [
+    "attributes",
+    "aelio.tool.result.is_error"
+   ],
+   "value": {
+    "bool": true
+   },
+   "field": "aelio.tool.result.is_error"
+  },
+  {
+   "name": "tool_http_status",
+   "target": "span",
+   "index": 1,
+   "op": "set",
+   "path": [
+    "attributes",
+    "http.response.status_code"
+   ],
+   "value": {
+    "int": 200
+   },
+   "field": "http.response.status_code"
+  },
+  {
+   "name": "noncanonical_body",
+   "target": "content",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "body"
+   ],
+   "value": {
+    "string": "{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"text\":\"hello\"}]}"
+   },
+   "field": "body"
+  },
+  {
+   "name": "wrong_hash",
+   "target": "content",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "attributes",
+    "aelio.content.hash"
+   ],
+   "value": {
+    "string": "c_00000000000000000000000000000000"
+   },
+   "field": "aelio.content.hash"
+  },
+  {
+   "name": "wrong_bytes",
+   "target": "content",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "attributes",
+    "aelio.content.bytes"
+   ],
+   "value": {
+    "int": 3
+   },
+   "field": "aelio.content.bytes"
+  },
+  {
+   "name": "unknown_schema_version",
+   "target": "content",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "attributes",
+    "aelio.schema_version"
+   ],
+   "value": {
+    "string": "0.1"
+   },
+   "field": "aelio.schema_version"
+  },
+  {
+   "name": "wrong_event_name",
+   "target": "content",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "event_name"
+   ],
+   "value": "aelio.message",
+   "field": "event_name"
+  },
+  {
+   "name": "bad_kind",
+   "target": "content",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "attributes",
+    "aelio.content.kind"
+   ],
+   "value": {
+    "string": "blob"
+   },
+   "field": "aelio.content.kind"
+  },
+  {
+   "name": "derived_field_on_log",
+   "target": "content",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "attributes",
+    "aelio.intent.label"
+   ],
+   "value": {
+    "string": "x"
+   },
+   "field": "aelio.intent"
+  },
+  {
+   "name": "bad_role_shape",
+   "target": "content",
+   "index": 0,
+   "op": "replace",
+   "path": null,
+   "value": {
+    "event_name": "aelio.content",
+    "body": {
+     "string": "{\"parts\":[],\"role\":\"robot\"}"
+    },
+    "attributes": {
+     "aelio.content.hash": {
+      "string": "c_aa91d8ca84135b47a534805b8c837b1f"
+     },
+     "aelio.content.kind": {
+      "string": "message"
+     },
+     "aelio.content.redacted": {
+      "bool": false
+     },
+     "aelio.content.bytes": {
+      "int": 27
+     },
+     "aelio.schema_version": {
+      "string": "0.2"
+     }
+    }
+   },
+   "field": "body"
+  },
+  {
+   "name": "bad_part_shape",
+   "target": "content",
+   "index": 0,
+   "op": "replace",
+   "path": null,
+   "value": {
+    "event_name": "aelio.content",
+    "body": {
+     "string": "{\"parts\":[{\"extra\":1,\"text\":\"x\",\"type\":\"text\"}],\"role\":\"user\"}"
+    },
+    "attributes": {
+     "aelio.content.hash": {
+      "string": "c_519912fdf8aa93f81283a79089fdb820"
+     },
+     "aelio.content.kind": {
+      "string": "message"
+     },
+     "aelio.content.redacted": {
+      "bool": false
+     },
+     "aelio.content.bytes": {
+      "int": 62
+     },
+     "aelio.schema_version": {
+      "string": "0.2"
+     }
+    }
+   },
+   "field": "body"
+  },
+  {
+   "name": "bad_tool_defs_shape",
+   "target": "content",
+   "index": 1,
+   "op": "replace",
+   "path": null,
+   "value": {
+    "event_name": "aelio.content",
+    "body": {
+     "string": "{\"tools\":[{\"builtin\":true,\"description\":\"no\",\"name\":\"x\"}]}"
+    },
+    "attributes": {
+     "aelio.content.hash": {
+      "string": "c_1b2092820171079e66a5295e19a74d26"
+     },
+     "aelio.content.kind": {
+      "string": "tool_defs"
+     },
+     "aelio.content.redacted": {
+      "bool": false
+     },
+     "aelio.content.bytes": {
+      "int": 58
+     },
+     "aelio.schema_version": {
+      "string": "0.2"
+     }
+    }
+   },
+   "field": "body"
+  },
+  {
+   "name": "duplicate_key_body",
+   "target": "content",
+   "index": 0,
+   "op": "replace",
+   "path": null,
+   "value": {
+    "event_name": "aelio.content",
+    "body": {
+     "string": "{\"parts\":[],\"role\":\"user\",\"role\":\"user\"}"
+    },
+    "attributes": {
+     "aelio.content.hash": {
+      "string": "c_30d840d5bcf6b851d538b36322651547"
+     },
+     "aelio.content.kind": {
+      "string": "message"
+     },
+     "aelio.content.redacted": {
+      "bool": false
+     },
+     "aelio.content.bytes": {
+      "int": 40
+     },
+     "aelio.schema_version": {
+      "string": "0.2"
+     }
+    }
+   },
+   "field": "body"
+  },
+  {
+   "name": "missing_schema_version",
+   "target": "resource",
+   "index": 0,
+   "op": "delete",
+   "path": [
+    "aelio.schema_version"
+   ],
+   "value": null,
+   "field": "aelio.schema_version"
+  },
+  {
+   "name": "wrong_schema_version",
+   "target": "resource",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "aelio.schema_version"
+   ],
+   "value": {
+    "string": "0.1"
+   },
+   "field": "aelio.schema_version"
+  },
+  {
+   "name": "derived_on_resource",
+   "target": "resource",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "aelio.variant.id"
+   ],
+   "value": {
+    "string": "x"
+   },
+   "field": "aelio.variant"
+  },
+  {
+   "name": "missing_content_flag",
+   "target": "resource",
+   "index": 0,
+   "op": "delete",
+   "path": [
+    "aelio.content.capture"
+   ],
+   "value": null,
+   "field": "aelio.content.capture"
+  },
+  {
+   "name": "unknown_resource_attr",
+   "target": "resource",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "tenant.id"
+   ],
+   "value": {
+    "string": "t"
+   },
+   "field": "tenant.id"
+  },
+  {
+   "name": "bad_sdk_name",
+   "target": "resource",
+   "index": 0,
+   "op": "set",
+   "path": [
+    "aelio.sdk.name"
+   ],
+   "value": {
+    "string": "other"
+   },
+   "field": "aelio.sdk.name"
+  }
+ ]
+}

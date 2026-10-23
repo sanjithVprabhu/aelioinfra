@@ -1,0 +1,131 @@
+{
+ "cases": [
+  {
+   "name": "openai_cached_reasoning",
+   "id": "AC-USG-01",
+   "api": "openai.chat_completions",
+   "usage": {
+    "prompt_tokens": 100,
+    "completion_tokens": 20,
+    "prompt_tokens_details": {
+     "cached_tokens": 40
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 5
+    }
+   },
+   "expected": {
+    "input_tokens": 60,
+    "cache_read_tokens": 40,
+    "output_tokens": 20,
+    "reasoning_tokens": 5
+   },
+   "errors": 0,
+   "raw": "{\"completion_tokens\":20,\"completion_tokens_details\":{\"reasoning_tokens\":5},\"prompt_tokens\":100,\"prompt_tokens_details\":{\"cached_tokens\":40}}"
+  },
+  {
+   "name": "responses_cached",
+   "id": "AC-USG-01",
+   "api": "openai.responses",
+   "usage": {
+    "input_tokens": 100,
+    "output_tokens": 20,
+    "input_tokens_details": {
+     "cached_tokens": 40
+    },
+    "output_tokens_details": {
+     "reasoning_tokens": 5
+    }
+   },
+   "expected": {
+    "input_tokens": 60,
+    "cache_read_tokens": 40,
+    "output_tokens": 20,
+    "reasoning_tokens": 5
+   },
+   "errors": 0,
+   "raw": "{\"input_tokens\":100,\"input_tokens_details\":{\"cached_tokens\":40},\"output_tokens\":20,\"output_tokens_details\":{\"reasoning_tokens\":5}}"
+  },
+  {
+   "name": "anthropic_cache",
+   "id": "AC-USG-02",
+   "api": "anthropic.messages",
+   "usage": {
+    "input_tokens": 60,
+    "cache_read_input_tokens": 30,
+    "cache_creation_input_tokens": 10,
+    "output_tokens": 20
+   },
+   "expected": {
+    "input_tokens": 60,
+    "cache_read_tokens": 30,
+    "cache_write_tokens": 10,
+    "output_tokens": 20
+   },
+   "errors": 0,
+   "raw": "{\"cache_creation_input_tokens\":10,\"cache_read_input_tokens\":30,\"input_tokens\":60,\"output_tokens\":20}"
+  },
+  {
+   "name": "openai_no_cache_breakdown",
+   "id": "AC-USG-03",
+   "api": "openai.chat_completions",
+   "usage": {
+    "prompt_tokens": 100,
+    "completion_tokens": 20
+   },
+   "expected": {
+    "output_tokens": 20
+   },
+   "errors": 0,
+   "raw": "{\"completion_tokens\":20,\"prompt_tokens\":100}"
+  },
+  {
+   "name": "explicit_zero_output",
+   "id": "AC-USG-03",
+   "api": "anthropic.messages",
+   "usage": {
+    "input_tokens": 5,
+    "output_tokens": 0
+   },
+   "expected": {
+    "input_tokens": 5,
+    "output_tokens": 0
+   },
+   "errors": 0,
+   "raw": "{\"input_tokens\":5,\"output_tokens\":0}"
+  },
+  {
+   "name": "contradictory_cached",
+   "id": "AC-USG-04",
+   "api": "openai.chat_completions",
+   "usage": {
+    "prompt_tokens": 100,
+    "completion_tokens": 20,
+    "prompt_tokens_details": {
+     "cached_tokens": 120
+    }
+   },
+   "expected": {
+    "output_tokens": 20
+   },
+   "errors": 1,
+   "raw": "{\"completion_tokens\":20,\"prompt_tokens\":100,\"prompt_tokens_details\":{\"cached_tokens\":120}}"
+  },
+  {
+   "name": "unknown_extension_and_bool",
+   "id": "AC-USG-04",
+   "api": "openai.chat_completions",
+   "usage": {
+    "prompt_tokens": true,
+    "completion_tokens": -3,
+    "vendor_extra": {
+     "note": "contact alice@example.com",
+     "credits": 7
+    }
+   },
+   "expected": {},
+   "errors": 2,
+   "raw": "{\"completion_tokens\":-3,\"prompt_tokens\":true,\"vendor_extra\":{\"credits\":7,\"note\":\"contact [EMAIL]\"}}"
+  }
+ ]
+}

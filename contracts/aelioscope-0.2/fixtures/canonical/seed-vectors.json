@@ -1,0 +1,192 @@
+{
+ "schema_version": "0.2",
+ "note": "Seed vectors using the common subset of RFC 8785 and Python sorted JSON. Not a complete JCS conformance suite. The synthetic chain is independent of the two-city integration scenario.",
+ "content_vectors": [
+  {
+   "name": "system",
+   "kind": "message",
+   "value": {
+    "role": "system",
+    "parts": [
+     {
+      "type": "text",
+      "text": "You are a sandbox weather agent."
+     }
+    ]
+   },
+   "canonical": "{\"parts\":[{\"text\":\"You are a sandbox weather agent.\",\"type\":\"text\"}],\"role\":\"system\"}",
+   "utf8_bytes": 85,
+   "hash": "c_2749b0086550034ee9da5d935920210c"
+  },
+  {
+   "name": "user",
+   "kind": "message",
+   "value": {
+    "role": "user",
+    "parts": [
+     {
+      "type": "text",
+      "text": "What is the weather in Chennai and Pune?"
+     }
+    ]
+   },
+   "canonical": "{\"parts\":[{\"text\":\"What is the weather in Chennai and Pune?\",\"type\":\"text\"}],\"role\":\"user\"}",
+   "utf8_bytes": 91,
+   "hash": "c_c1b40cfa8e9b486321d939434f81fdd0"
+  },
+  {
+   "name": "assistant",
+   "kind": "message",
+   "value": {
+    "role": "assistant",
+    "parts": [
+     {
+      "type": "text",
+      "text": "Chennai: 31 C, sunny. Pune: 26 C, cloudy."
+     }
+    ]
+   },
+   "canonical": "{\"parts\":[{\"text\":\"Chennai: 31 C, sunny. Pune: 26 C, cloudy.\",\"type\":\"text\"}],\"role\":\"assistant\"}",
+   "utf8_bytes": 97,
+   "hash": "c_615c03728d42e6adc4812ed7af6f0de1"
+  },
+  {
+   "name": "unicode",
+   "kind": "message",
+   "value": {
+    "role": "user",
+    "parts": [
+     {
+      "type": "text",
+      "text": "Hello, தமிழ் ☀️"
+     }
+    ]
+   },
+   "canonical": "{\"parts\":[{\"text\":\"Hello, தமிழ் ☀️\",\"type\":\"text\"}],\"role\":\"user\"}",
+   "utf8_bytes": 80,
+   "hash": "c_2d84bfe200fddfdeac7d557a1f0b57dc"
+  },
+  {
+   "name": "redacted",
+   "kind": "message",
+   "value": {
+    "role": "user",
+    "parts": [
+     {
+      "type": "text",
+      "text": "Email [EMAIL]; token [SECRET]"
+     }
+    ]
+   },
+   "canonical": "{\"parts\":[{\"text\":\"Email [EMAIL]; token [SECRET]\",\"type\":\"text\"}],\"role\":\"user\"}",
+   "utf8_bytes": 80,
+   "hash": "c_71e07817925252b08363278fc10fc346"
+  },
+  {
+   "name": "tool_call",
+   "kind": "message",
+   "value": {
+    "role": "assistant",
+    "parts": [
+     {
+      "type": "tool_call",
+      "id": "call_chennai",
+      "name": "get_weather",
+      "args": "{\"city\":\"Chennai\"}"
+     }
+    ]
+   },
+   "canonical": "{\"parts\":[{\"args\":\"{\\\"city\\\":\\\"Chennai\\\"}\",\"id\":\"call_chennai\",\"name\":\"get_weather\",\"type\":\"tool_call\"}],\"role\":\"assistant\"}",
+   "utf8_bytes": 124,
+   "hash": "c_48963cef4e926574a0d2b2f29bf2457c"
+  },
+  {
+   "name": "tool_result",
+   "kind": "message",
+   "value": {
+    "role": "tool",
+    "parts": [
+     {
+      "type": "tool_result",
+      "id": "call_chennai",
+      "content": [
+       {
+        "type": "text",
+        "text": "{\"city\":\"Chennai\",\"condition\":\"sunny\",\"temp_c\":31}"
+       }
+      ]
+     }
+    ]
+   },
+   "canonical": "{\"parts\":[{\"content\":[{\"text\":\"{\\\"city\\\":\\\"Chennai\\\",\\\"condition\\\":\\\"sunny\\\",\\\"temp_c\\\":31}\",\"type\":\"text\"}],\"id\":\"call_chennai\",\"type\":\"tool_result\"}],\"role\":\"tool\"}",
+   "utf8_bytes": 166,
+   "hash": "c_00b55992596f7afb9c064dd220d992ff"
+  },
+  {
+   "name": "tool_defs",
+   "kind": "tool_defs",
+   "value": {
+    "tools": [
+     {
+      "name": "get_weather",
+      "description": "Return deterministic sandbox weather",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "city": {
+         "type": "string",
+         "enum": [
+          "Chennai",
+          "Pune"
+         ]
+        }
+       },
+       "required": [
+        "city"
+       ],
+       "additionalProperties": false
+      }
+     }
+    ]
+   },
+   "canonical": "{\"tools\":[{\"description\":\"Return deterministic sandbox weather\",\"name\":\"get_weather\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"city\":{\"enum\":[\"Chennai\",\"Pune\"],\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"}}]}",
+   "utf8_bytes": 233,
+   "hash": "c_881ecfc7a6d38a72d526a7788335e3a8"
+  }
+ ],
+ "chain_vectors": [
+  {
+   "message": "user",
+   "previous": "h_root",
+   "content_hash": "c_c1b40cfa8e9b486321d939434f81fdd0",
+   "hash": "h_d3f8d398e52e15a4b198b020ec12a620"
+  },
+  {
+   "message": "tool_call",
+   "previous": "h_d3f8d398e52e15a4b198b020ec12a620",
+   "content_hash": "c_48963cef4e926574a0d2b2f29bf2457c",
+   "hash": "h_33194b889f3c70eeb3f2bcfa9e8f7ca9"
+  },
+  {
+   "message": "tool_result",
+   "previous": "h_33194b889f3c70eeb3f2bcfa9e8f7ca9",
+   "content_hash": "c_00b55992596f7afb9c064dd220d992ff",
+   "hash": "h_765e858e4747641060de702b32429c7a"
+  },
+  {
+   "message": "assistant",
+   "previous": "h_765e858e4747641060de702b32429c7a",
+   "content_hash": "c_615c03728d42e6adc4812ed7af6f0de1",
+   "hash": "h_1ddbcb502a9c6b8d027fa2bcce27774a"
+  }
+ ],
+ "explicit_case_vector": {
+  "value": {
+   "case_key": "ticket-4411",
+   "environment": "sandbox",
+   "service_name": "weather-agent"
+  },
+  "canonical": "{\"case_key\":\"ticket-4411\",\"environment\":\"sandbox\",\"service_name\":\"weather-agent\"}",
+  "trace_id": "c66c64d2b6f025e5d62cd99402efbf79"
+ }
+}

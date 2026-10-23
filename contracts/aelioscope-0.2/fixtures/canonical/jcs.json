@@ -1,0 +1,113 @@
+{
+ "note": "Expected bytes produced by the independent rfc8785 package.",
+ "cases": [
+  {
+   "name": "rfc8785_numbers_strings",
+   "input": "{\"numbers\":[333333333.33333329,1E30,4.50,2e-3,0.000000000000000000000000001],\"string\":\"\\u20ac$\\u000F\\u000aA'\\u0042\\u0022\\u005c\\\\\\\"\\/\",\"literals\":[null,true,false]}",
+   "canonical": "{\"literals\":[null,true,false],\"numbers\":[333333333.3333333,1e+30,4.5,0.002,1e-27],\"string\":\"€$\\u000f\\nA'B\\\"\\\\\\\\\\\"/\"}",
+   "utf8_bytes": 118,
+   "hash": "c_2d5e01a318d0f0879ab568c4be289c8b"
+  },
+  {
+   "name": "rfc8785_key_order_utf16",
+   "input": "{\"\\u20ac\":\"Euro Sign\",\"\\r\":\"Carriage Return\",\"\\ufb33\":\"Hebrew Letter Dalet With Dagesh\",\"1\":\"One\",\"\\ud83d\\ude00\":\"Emoji: Grinning Face\",\"\\u0080\":\"Control\",\"\\u00f6\":\"Latin Small Letter O With Diaeresis\"}",
+   "canonical": "{\"\\r\":\"Carriage Return\",\"1\":\"One\",\"\":\"Control\",\"ö\":\"Latin Small Letter O With Diaeresis\",\"€\":\"Euro Sign\",\"😀\":\"Emoji: Grinning Face\",\"דּ\":\"Hebrew Letter Dalet With Dagesh\"}",
+   "utf8_bytes": 180,
+   "hash": "c_5e321556d22018a9656991a9e94f77ec"
+  },
+  {
+   "name": "integers",
+   "input": "[0,1,-1,42,9007199254740991,-9007199254740991]",
+   "canonical": "[0,1,-1,42,9007199254740991,-9007199254740991]",
+   "utf8_bytes": 46,
+   "hash": "c_0339c6206cc3dd2c9dd28b6fbd5d8d1b"
+  },
+  {
+   "name": "floats",
+   "input": "[0.1,0.5,1.0,1.5,100.0,123456789.123,1e21,9007199254740991.0,1e-6,1e-7,1.5e-6,5e-324,1.7976931348623157e308,-2.5]",
+   "canonical": "[0.1,0.5,1,1.5,100,123456789.123,1e+21,9007199254740991,0.000001,1e-7,0.0000015,5e-324,1.7976931348623157e+308,-2.5]",
+   "utf8_bytes": 116,
+   "hash": "c_e07f7333383ab36d24fcb783683bf857"
+  },
+  {
+   "name": "negative_zero",
+   "input": "[-0,-0.0,0.0]",
+   "canonical": "[0,0,0]",
+   "utf8_bytes": 7,
+   "hash": "c_2a08979e8002252124e861b2816490b0"
+  },
+  {
+   "name": "exponent_forms",
+   "input": "[1E2,1e+2,1E-2,2.5E+10,6.02214076e23]",
+   "canonical": "[100,100,0.01,25000000000,6.02214076e+23]",
+   "utf8_bytes": 41,
+   "hash": "c_5b3e51e4e853cdbbd32bfe79e407ff24"
+  },
+  {
+   "name": "nested_nulls_order",
+   "input": "{\"b\":[{\"z\":null,\"a\":true}],\"a\":{\"c\":[],\"b\":{}},\"\":0}",
+   "canonical": "{\"\":0,\"a\":{\"b\":{},\"c\":[]},\"b\":[{\"a\":true,\"z\":null}]}",
+   "utf8_bytes": 52,
+   "hash": "c_c90cccdcf2a9d67a4a14975114f7361e"
+  },
+  {
+   "name": "unicode_no_normalization",
+   "input": "{\"t\":\"e\\u0301\",\"u\":\"\\u00e9\",\"emoji\":\"\\u2600\\ufe0f\",\"tamil\":\"\\u0ba4\\u0bae\\u0bbf\\u0bb4\\u0bcd\"}",
+   "canonical": "{\"emoji\":\"☀️\",\"t\":\"é\",\"tamil\":\"தமிழ்\",\"u\":\"é\"}",
+   "utf8_bytes": 63,
+   "hash": "c_9aa8de8670f305e54b8eb2a9e594d55c"
+  },
+  {
+   "name": "control_escapes",
+   "input": "[\"\\u0000\\u0001\\u001f\",\"\\b\\f\\n\\r\\t\",\"\\u007f\",\"/\"]",
+   "canonical": "[\"\\u0000\\u0001\\u001f\",\"\\b\\f\\n\\r\\t\",\"\",\"/\"]",
+   "utf8_bytes": 43,
+   "hash": "c_55f3b7db908b9916cd40c9a2a756cdf8"
+  },
+  {
+   "name": "unsafe_integer_high",
+   "input": "9007199254740992",
+   "error": true
+  },
+  {
+   "name": "unsafe_integer_low",
+   "input": "[-9007199254740992]",
+   "error": true
+  },
+  {
+   "name": "big_integer",
+   "input": "{\"n\":123456789012345678901234567890}",
+   "error": true
+  },
+  {
+   "name": "duplicate_keys",
+   "input": "{\"a\":1,\"a\":2}",
+   "error": true
+  },
+  {
+   "name": "lone_high_surrogate",
+   "input": "\"\\ud800\"",
+   "error": true
+  },
+  {
+   "name": "lone_low_surrogate",
+   "input": "{\"k\\udc00\":1}",
+   "error": true
+  },
+  {
+   "name": "float_prints_unsafe_integer",
+   "input": "[1e20]",
+   "error": true
+  },
+  {
+   "name": "non_finite",
+   "input": "[1e400]",
+   "error": true
+  },
+  {
+   "name": "nan_literal",
+   "input": "[NaN]",
+   "error": true
+  }
+ ]
+}

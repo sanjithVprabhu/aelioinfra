@@ -1,0 +1,83 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/infra-model",
+    "crates/infra-contract",
+    "crates/infra-storage",
+    "crates/infra-query",
+    "crates/infra-analytics",
+    "crates/infra-search",
+    "crates/infra-server",
+    "crates/infra-cli",
+    "crates/infra-vss",
+    "xtask",
+]
+default-members = [
+    "crates/infra-model",
+    "crates/infra-contract",
+    "crates/infra-storage",
+    "crates/infra-query",
+    "crates/infra-analytics",
+    "crates/infra-search",
+    "crates/infra-server",
+    "crates/infra-cli",
+    "crates/infra-vss",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.94"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[workspace.dependencies]
+arrow = { version = "59.3.1", default-features = false, features = ["ipc"] }
+parquet = { version = "59.3.1", default-features = false, features = ["arrow", "snap", "async", "object_store"] }
+datafusion = { version = "55.2.0", default-features = false, features = ["parquet", "sql"] }
+object_store = { version = "0.14.2", default-features = false, features = ["aws"] }
+redb = "4.4.0"
+tokio = { version = "1.54", features = ["macros", "rt-multi-thread", "signal", "fs", "io-util", "sync", "time", "net"] }
+axum = { version = "0.8.9", features = ["macros"] }
+hyper = "1.12"
+tower = "0.5"
+tower-http = { version = "0.7", features = ["cors", "limit", "trace", "set-header", "compression-full"] }
+tokio-rustls = "0.26.6"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+prost = "0.14.4"
+opentelemetry-proto = { version = "0.33.1", default-features = false, features = ["gen-tonic-messages", "trace", "logs"] }
+flate2 = { version = "1.1", default-features = false, features = ["rust_backend"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1.0.154"
+ryu-js = "1.0"
+sha2 = "0.11"
+subtle = "2.6"
+uuid = { version = "1.28", features = ["v7", "serde"] }
+postcard = { version = "1.1", features = ["alloc"] }
+rust_decimal = { version = "1.43", features = ["serde-with-str"] }
+maud = { version = "0.27", features = ["axum"] }
+utoipa = { version = "6.0", features = ["macros"] }
+listenfd = "1"
+toml = "1.1"
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+metrics = "0.24"
+metrics-exporter-prometheus = "0.18"
+proptest = "1.12"
+ring = "0.17.14"
+hmac = "0.13"
+hex = "0.4"
+base64 = "0.22"
+thiserror = "2"
+bytes = "1"
+http = "1"
+libc = "0.2"
+futures = "0.3"
+
+infra-model = { path = "crates/infra-model" }
+infra-contract = { path = "crates/infra-contract" }
+infra-storage = { path = "crates/infra-storage" }
+infra-query = { path = "crates/infra-query" }
+infra-analytics = { path = "crates/infra-analytics" }
+infra-search = { path = "crates/infra-search" }
+infra-server = { path = "crates/infra-server" }

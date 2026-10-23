@@ -1,0 +1,121 @@
+{
+  "console_oidc": "form_post RS256 id_token and an authorization-code exchange at the configured issuer /token endpoint. The exchange was tested against a local token server, not a production identity provider. Unknown subjects stay forbidden.",
+  "drill_failures": [],
+  "gates": {
+    "L": "not_passed",
+    "P": "not_passed",
+    "reason": "Postgres simple query on loopback, the VSS1 projection, a Tantivy 0.27 sidecar checked against the exact scan, indexed trigram search, observation variants, frozen snapshots, HTTP analyst SQL, in-process shard cutover, brute-force vector search, the backfill importer, and console OIDC form_post plus a local authorization-code exchange are implemented. Gate P and Gate L stay unpassed. The 24-hour soak, power-loss drill, cross-host restore, dedicated-host capacity run, and the VSS 100k/1M recall experiment were not executed. A passing local drill is not a launch certificate."
+  },
+  "generated_at_unix_s": 1792671651,
+  "phase_c_landed": [
+    "rebuildable trigram content index checked against the exact scan",
+    "Tantivy 0.27 in-memory sidecar checked against the exact scan; the exact scan stays the result",
+    "observation variants",
+    "frozen snapshots",
+    "analyst SQL over POST /api/v1/query",
+    "Postgres v3 simple query on a loopback socket, using the same SQL guard",
+    "in-process tenant directory and verified cutover",
+    "tenant-scoped brute-force vector search",
+    "VSS1 projection writer and tenant-scoped cosine candidate search",
+    "backfill importer"
+  ],
+  "phase_c_not_done": [
+    "VSS 100k/1M recall experiment",
+    "24-hour file-count soak"
+  ],
+  "records": [
+    {
+      "assertion": "SIGKILL before accept records no ledger line. SIGKILL after four fsynced acknowledgements keeps every acknowledged span. A resend is a duplicate.",
+      "command": "cargo run -p xtask -- crash-matrix",
+      "gaps": [
+        "one process is both client and store",
+        "not a power-loss or lying-fsync drill"
+      ],
+      "id": "DUR-01",
+      "status": "pass"
+    },
+    {
+      "assertion": "Fresh-path restore keeps sealed span identities. Sequence numbers inside the reserved block are not reused. Dry-run does not replay the checkpointed reserve as a new operation.",
+      "command": "cargo run -p xtask -- restore-drill",
+      "gaps": [
+        "single host",
+        "no kill during the backup copy",
+        "no cross-host disk loss"
+      ],
+      "id": "BAK-01",
+      "status": "pass"
+    },
+    {
+      "assertion": "Two tenants accept one span each. Each snapshot contains only that tenant namespace and trace.",
+      "command": "cargo run -p xtask -- isolation",
+      "gaps": [
+        "catalog snapshot scope, not every HTTP/export/cache probe"
+      ],
+      "id": "SEC-01",
+      "status": "pass"
+    },
+    {
+      "assertion": "Seeded span survives SIGTERM and a second process is ready within 5s. SIGKILL after ready leaves the span in place. systemd units require the listening socket.",
+      "command": "cargo run -p xtask -- restart-drill",
+      "gaps": [
+        "no Python or Node SDK",
+        "not repeated 50 times under load",
+        "no version upgrade",
+        "socket activation was checked from the unit files, not from systemd"
+      ],
+      "id": "REL-02",
+      "status": "partial"
+    },
+    {
+      "assertion": "Python and Node each post openai.chat_completions, openai.responses, and anthropic.messages, with stream true and false, through their own encoders. This is not the in-process recorder.",
+      "command": "cargo run -p xtask -- sdk-e2e",
+      "gaps": [
+        "encoder plus HTTP, not the in-process recorder",
+        "not the producer batch envelopes",
+        "producer checkout is outside this workspace"
+      ],
+      "id": "CON-01",
+      "status": "partial"
+    },
+    {
+      "assertion": "Each producer language posted six spans in one envelope when the exporters ran. Pilot and full batch envelopes were not run.",
+      "command": "cargo run -p xtask -- sdk-e2e",
+      "gaps": [
+        "not a multi-record pilot batch",
+        "content logs were not exported",
+        "backfill HTTP was not part of this drill"
+      ],
+      "id": "ING-04",
+      "status": "partial"
+    },
+    {
+      "assertion": "Launch-envelope file-count soak was not started.",
+      "command": "24h soak",
+      "gaps": [
+        "24 hours at 1,000 namespaces was not executed"
+      ],
+      "id": "ST-07",
+      "status": "not_run"
+    },
+    {
+      "assertion": "A short local accept loop was timed on this machine. It is not a launch-profile capacity result.",
+      "command": "cargo run -p xtask -- benchmark",
+      "gaps": [
+        "shared developer machine, not a launch profile"
+      ],
+      "id": "PERF-01",
+      "status": "partial"
+    },
+    {
+      "assertion": "Locked workspace build is the local check. License audit, container, and upgrade/restore release artifacts were not published.",
+      "command": "cargo test --workspace --locked",
+      "gaps": [
+        "no release manifest",
+        "no nonroot container drill"
+      ],
+      "id": "REL-01",
+      "status": "partial"
+    }
+  ],
+  "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)"
+}

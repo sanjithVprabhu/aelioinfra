@@ -1,0 +1,49 @@
+[package]
+name = "infra-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+arrow = { workspace = true }
+axum = { workspace = true }
+base64 = { workspace = true }
+bytes = { workspace = true }
+flate2 = { workspace = true }
+hex = { workspace = true }
+hmac = { workspace = true }
+http = { workspace = true }
+hyper = { workspace = true }
+infra-analytics = { workspace = true }
+infra-contract = { workspace = true }
+infra-model = { workspace = true }
+infra-query = { workspace = true }
+infra-search = { workspace = true }
+infra-storage = { workspace = true }
+listenfd = { workspace = true }
+maud = { workspace = true }
+metrics = { workspace = true }
+metrics-exporter-prometheus = { workspace = true }
+object_store = { workspace = true }
+opentelemetry-proto = { workspace = true }
+prost = { workspace = true }
+ring = { workspace = true }
+rustls = { workspace = true }
+rustls-native-certs = "0.8.5"
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+subtle = { workspace = true }
+tokio = { workspace = true }
+tokio-rustls = { workspace = true }
+tower = { workspace = true }
+tower-http = { workspace = true }
+tracing = { workspace = true }
+utoipa = { workspace = true }
+uuid = { workspace = true }
+
+[dev-dependencies]
+http-body-util = "0.1"
+tempfile = "3"
+tower = { workspace = true, features = ["util"] }

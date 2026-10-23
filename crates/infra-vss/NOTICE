@@ -1,0 +1,12 @@
+AelioInfra crates/infra-vss
+
+The VSS1 byte layout in src/ (other than src/project.rs) is the Astrolobe
+ll-format implementation, licensed under the Apache License, Version 2.0.
+The license text is in LICENSE. Those files are copied so this workspace
+builds without a path dependency on the Astrolobe checkout.
+
+src/project.rs is an AelioInfra wrapper: it writes one namespace's content
+ids and vectors into that format and searches them with cosine similarity.
+A hit is a candidate id. It is not an analytical total. A corrupt file
+returns an error and no ids. The 100,000 / 1,000,000 row recall experiment
+in docs/09 was not run.

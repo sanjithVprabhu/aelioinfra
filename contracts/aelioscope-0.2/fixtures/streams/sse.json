@@ -1,0 +1,301 @@
+{
+ "note": "Parsers must produce the same facts for every byte split of raw.",
+ "cases": [
+  {
+   "name": "chat_tools_finish_then_usage",
+   "api": "openai.chat_completions",
+   "n": null,
+   "raw": ": keep-alive comment\n\ndata: {\"id\":\"s1\",\"model\":\"m-r\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"s1\",\"model\":\"m-r\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"id\":\"call_chennai\",\"type\":\"function\",\"function\":{\"name\":\"get_weather\",\"arguments\":\"\"}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"s1\",\"model\":\"m-r\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":1,\"id\":\"call_pune\",\"type\":\"function\",\"function\":{\"name\":\"get_weather\",\"arguments\":\"{\\\"ci\"}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"s1\",\"model\":\"m-r\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"{\\\"city\\\":\\\"Chen\"}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"s1\",\"model\":\"m-r\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":1,\"function\":{\"arguments\":\"ty\\\":\\\"Pune\\\"}\"}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"s1\",\"model\":\"m-r\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"nai\\\"}\"}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"s1\",\"model\":\"m-r\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: {\"id\":\"s1\",\"model\":\"m-r\",\"choices\":[],\"usage\":{\"prompt_tokens\":60,\"completion_tokens\":20,\"prompt_tokens_details\":{\"cached_tokens\":0}}}\n\ndata: [DONE]\n\n",
+   "expected": {
+    "events": 9,
+    "terminal": true,
+    "error_type": null,
+    "malformed": false,
+    "has_first_output": true,
+    "outputs": [
+     "c_5bc03b85c1a9baac6f4e5b68c53fd6d6"
+    ],
+    "output_bodies": [
+     "{\"parts\":[{\"args\":\"{\\\"city\\\":\\\"Chennai\\\"}\",\"id\":\"call_chennai\",\"name\":\"get_weather\",\"type\":\"tool_call\"},{\"args\":\"{\\\"city\\\":\\\"Pune\\\"}\",\"id\":\"call_pune\",\"name\":\"get_weather\",\"type\":\"tool_call\"}],\"role\":\"assistant\"}"
+    ],
+    "finish_reason": "tool_calls",
+    "status": null,
+    "failed": false,
+    "usage": {
+     "input_tokens": 60,
+     "cache_read_tokens": 0,
+     "output_tokens": 20
+    }
+   }
+  },
+  {
+   "name": "chat_unicode_crlf_comments",
+   "api": "openai.chat_completions",
+   "n": null,
+   "raw": "data: {\"id\":\"s1\",\"model\":\"m-r\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}]}\r\n\r\ndata: {\"id\": \"s1\", \"model\": \"m-r\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"Hello, தமிழ் \"}, \"finish_reason\": null}]}\r\n\r\nevent: message\ndata: {\"id\": \"s1\", \"model\": \"m-r\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"☀️ done\"}, \"finish_reason\": null}]}\n\ndata: {\"id\":\"s1\",\"model\":\"m-r\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\r\n\r\ndata: [DONE]\r\n\r\n",
+   "expected": {
+    "events": 5,
+    "terminal": true,
+    "error_type": null,
+    "malformed": false,
+    "has_first_output": true,
+    "outputs": [
+     "c_7abc5e75ea1238752ca2d0309bdb0b7f"
+    ],
+    "output_bodies": [
+     "{\"parts\":[{\"text\":\"Hello, தமிழ் ☀️ done\",\"type\":\"text\"}],\"role\":\"assistant\"}"
+    ],
+    "finish_reason": "stop",
+    "status": null,
+    "failed": false,
+    "usage": null
+   }
+  },
+  {
+   "name": "chat_multi_choice_partial_finish",
+   "api": "openai.chat_completions",
+   "n": 2,
+   "raw": "data: {\"id\":\"s1\",\"model\":\"m-r\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"A\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"s1\",\"model\":\"m-r\",\"choices\":[{\"index\":1,\"delta\":{\"content\":\"B\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"s1\",\"model\":\"m-r\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: {\"id\":\"s1\",\"model\":\"m-r\",\"choices\":[{\"index\":1,\"delta\":{\"content\":\"B2\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"s1\",\"model\":\"m-r\",\"choices\":[{\"index\":1,\"delta\":{},\"finish_reason\":\"length\"}]}\n\n",
+   "expected": {
+    "events": 5,
+    "terminal": true,
+    "error_type": null,
+    "malformed": false,
+    "has_first_output": true,
+    "outputs": [
+     "c_185b68155bc7c282f6888e623232a982",
+     "c_c790f48897469498c7a5e858225f0100"
+    ],
+    "output_bodies": [
+     "{\"parts\":[{\"text\":\"A\",\"type\":\"text\"}],\"role\":\"assistant\"}",
+     "{\"parts\":[{\"text\":\"BB2\",\"type\":\"text\"}],\"role\":\"assistant\"}"
+    ],
+    "finish_reason": "stop",
+    "status": null,
+    "failed": false,
+    "usage": null
+   }
+  },
+  {
+   "name": "chat_multiline_data",
+   "api": "openai.chat_completions",
+   "n": null,
+   "raw": "data: {\"id\":\"s1\",\"model\":\"m-r\",\ndata: \"choices\":[{\"index\":0,\"delta\":{\"content\":\"multi\"},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n",
+   "expected": {
+    "events": 2,
+    "terminal": true,
+    "error_type": null,
+    "malformed": false,
+    "has_first_output": true,
+    "outputs": [
+     "c_2367114ecbf0b9d497b0ded0fd848534"
+    ],
+    "output_bodies": [
+     "{\"parts\":[{\"text\":\"multi\",\"type\":\"text\"}],\"role\":\"assistant\"}"
+    ],
+    "finish_reason": "stop",
+    "status": null,
+    "failed": false,
+    "usage": null
+   }
+  },
+  {
+   "name": "chat_no_usage",
+   "api": "openai.chat_completions",
+   "n": null,
+   "raw": "data: {\"id\":\"s1\",\"model\":\"m-r\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"ok\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"s1\",\"model\":\"m-r\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n",
+   "expected": {
+    "events": 3,
+    "terminal": true,
+    "error_type": null,
+    "malformed": false,
+    "has_first_output": true,
+    "outputs": [
+     "c_be4047ff8a901fe055513c5afaa00103"
+    ],
+    "output_bodies": [
+     "{\"parts\":[{\"text\":\"ok\",\"type\":\"text\"}],\"role\":\"assistant\"}"
+    ],
+    "finish_reason": "stop",
+    "status": null,
+    "failed": false,
+    "usage": null
+   }
+  },
+  {
+   "name": "chat_error_after_200",
+   "api": "openai.chat_completions",
+   "n": null,
+   "raw": "data: {\"id\":\"s1\",\"model\":\"m-r\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"par\"},\"finish_reason\":null}]}\n\ndata: {\"error\":{\"type\":\"server_error\",\"message\":\"boom\"}}\n\n",
+   "expected": {
+    "events": 2,
+    "terminal": false,
+    "error_type": "server_error",
+    "malformed": false,
+    "has_first_output": true,
+    "outputs": null,
+    "output_bodies": null,
+    "finish_reason": null,
+    "status": null,
+    "failed": null,
+    "usage": null
+   }
+  },
+  {
+   "name": "chat_malformed",
+   "api": "openai.chat_completions",
+   "n": null,
+   "raw": "data: {\"id\":\"s1\",\"model\":\"m-r\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"x\"},\"finish_reason\":null}]}\n\ndata: {not json\n\n",
+   "expected": {
+    "events": 2,
+    "terminal": false,
+    "error_type": null,
+    "malformed": true,
+    "has_first_output": true,
+    "outputs": null,
+    "output_bodies": null,
+    "finish_reason": null,
+    "status": null,
+    "failed": null,
+    "usage": null
+   }
+  },
+  {
+   "name": "chat_cutoff",
+   "api": "openai.chat_completions",
+   "n": null,
+   "raw": "data: {\"id\":\"s1\",\"model\":\"m-r\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"id\":\"c\",\"type\":\"function\",\"function\":{\"name\":\"get_weather\",\"arguments\":\"{\\\"ci\"}}]},\"finish_reason\":null}]}\n\n",
+   "expected": {
+    "events": 1,
+    "terminal": false,
+    "error_type": null,
+    "malformed": false,
+    "has_first_output": true,
+    "outputs": null,
+    "output_bodies": null,
+    "finish_reason": null,
+    "status": null,
+    "failed": null,
+    "usage": null
+   }
+  },
+  {
+   "name": "anthropic_split_tool_json",
+   "api": "anthropic.messages",
+   "n": null,
+   "raw": "event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"id\":\"msg1\",\"model\":\"m-r\",\"role\":\"assistant\",\"content\":[],\"usage\":{\"input_tokens\":60,\"cache_read_input_tokens\":30,\"cache_creation_input_tokens\":10,\"output_tokens\":1}}}\n\nevent: ping\ndata: {\"type\":\"ping\"}\n\nevent: content_block_start\ndata: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"tool_use\",\"id\":\"toolu_1\",\"name\":\"get_weather\",\"input\":{}}}\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"{\\\"city\\\":\"}}\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"\\\"Chennai\\\"}\"}}\n\nevent: content_block_stop\ndata: {\"type\":\"content_block_stop\",\"index\":0}\n\nevent: some_future_event\ndata: {\"type\":\"some_future_event\",\"x\":1}\n\nevent: message_delta\ndata: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"tool_use\"},\"usage\":{\"output_tokens\":20}}\n\nevent: message_stop\ndata: {\"type\":\"message_stop\"}\n\n",
+   "expected": {
+    "events": 9,
+    "terminal": true,
+    "error_type": null,
+    "malformed": false,
+    "has_first_output": true,
+    "outputs": [
+     "c_b827254177bba0bcee144a691a8192fa"
+    ],
+    "output_bodies": [
+     "{\"parts\":[{\"args\":\"{\\\"city\\\":\\\"Chennai\\\"}\",\"id\":\"toolu_1\",\"name\":\"get_weather\",\"type\":\"tool_call\"}],\"role\":\"assistant\"}"
+    ],
+    "finish_reason": "tool_calls",
+    "status": null,
+    "failed": false,
+    "usage": {
+     "input_tokens": 60,
+     "cache_read_tokens": 30,
+     "cache_write_tokens": 10,
+     "output_tokens": 20
+    }
+   }
+  },
+  {
+   "name": "anthropic_error_event",
+   "api": "anthropic.messages",
+   "n": null,
+   "raw": "event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"id\":\"m\",\"model\":\"m\",\"content\":[],\"usage\":{\"input_tokens\":1}}}\n\nevent: error\ndata: {\"type\":\"error\",\"error\":{\"type\":\"overloaded_error\",\"message\":\"x\"}}\n\n",
+   "expected": {
+    "events": 2,
+    "terminal": false,
+    "error_type": "overloaded_error",
+    "malformed": false,
+    "has_first_output": false,
+    "outputs": null,
+    "output_bodies": null,
+    "finish_reason": null,
+    "status": null,
+    "failed": null,
+    "usage": null
+   }
+  },
+  {
+   "name": "responses_completed",
+   "api": "openai.responses",
+   "n": null,
+   "raw": "event: response.created\ndata: {\"type\":\"response.created\",\"response\":{\"id\":\"r1\",\"status\":\"in_progress\",\"output\":[]}}\n\nevent: response.output_text.delta\ndata: {\"type\":\"response.output_text.delta\",\"delta\":\"Hi\"}\n\nevent: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"r1\",\"model\":\"m-r\",\"status\":\"completed\",\"output\":[{\"type\":\"message\",\"id\":\"m1\",\"role\":\"assistant\",\"status\":\"completed\",\"content\":[{\"type\":\"output_text\",\"text\":\"Hi\"}]}],\"usage\":{\"input_tokens\":10,\"output_tokens\":2,\"input_tokens_details\":{\"cached_tokens\":0}}}}\n\n",
+   "expected": {
+    "events": 3,
+    "terminal": true,
+    "error_type": null,
+    "malformed": false,
+    "has_first_output": true,
+    "outputs": [
+     "c_af085c8b0611969c25e777dc373700f8"
+    ],
+    "output_bodies": [
+     "{\"parts\":[{\"text\":\"Hi\",\"type\":\"text\"}],\"role\":\"assistant\"}"
+    ],
+    "finish_reason": "stop",
+    "status": "completed",
+    "failed": false,
+    "usage": {
+     "input_tokens": 10,
+     "cache_read_tokens": 0,
+     "output_tokens": 2
+    }
+   }
+  },
+  {
+   "name": "responses_incomplete",
+   "api": "openai.responses",
+   "n": null,
+   "raw": "event: response.output_text.delta\ndata: {\"type\":\"response.output_text.delta\",\"delta\":\"Hi\"}\n\nevent: response.incomplete\ndata: {\"type\":\"response.incomplete\",\"response\":{\"id\":\"r2\",\"status\":\"incomplete\",\"incomplete_details\":{\"reason\":\"max_output_tokens\"},\"output\":[{\"type\":\"message\",\"id\":\"m1\",\"role\":\"assistant\",\"status\":\"completed\",\"content\":[{\"type\":\"output_text\",\"text\":\"Hi\"}]}],\"usage\":{\"input_tokens\":10,\"output_tokens\":2}}}\n\n",
+   "expected": {
+    "events": 2,
+    "terminal": true,
+    "error_type": null,
+    "malformed": false,
+    "has_first_output": true,
+    "outputs": [
+     "c_af085c8b0611969c25e777dc373700f8"
+    ],
+    "output_bodies": [
+     "{\"parts\":[{\"text\":\"Hi\",\"type\":\"text\"}],\"role\":\"assistant\"}"
+    ],
+    "finish_reason": "length",
+    "status": "incomplete",
+    "failed": false,
+    "usage": {
+     "output_tokens": 2
+    }
+   }
+  },
+  {
+   "name": "responses_failed",
+   "api": "openai.responses",
+   "n": null,
+   "raw": "event: response.failed\ndata: {\"type\":\"response.failed\",\"response\":{\"id\":\"r3\",\"status\":\"failed\",\"error\":{\"code\":\"server_error\",\"message\":\"x\"},\"output\":[]}}\n\n",
+   "expected": {
+    "events": 1,
+    "terminal": true,
+    "error_type": null,
+    "malformed": false,
+    "has_first_output": false,
+    "outputs": [],
+    "output_bodies": [],
+    "finish_reason": null,
+    "status": "failed",
+    "failed": true,
+    "usage": null
+   }
+  }
+ ]
+}

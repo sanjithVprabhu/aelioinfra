@@ -1,0 +1,8 @@
+{
+  "extracted": [],
+  "note": "No OpenWit, Aeliofable, or Astrolobe implementation was copied. The runtime is first-party. Pinned Aelioscope fixtures remain byte-preserving under contracts/aelioscope-0.2/.",
+  "native_dependencies": [
+    "ring (via rustls, optional TLS)",
+    "Snappy via parquet pure-Rust snap feature; ZSTD is not enabled"
+  ]
+}

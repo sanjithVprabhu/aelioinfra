@@ -1,0 +1,84 @@
+{
+ "note": "Shared configuration defaults (Docs/agent/05). Python names / Node names / env.",
+ "defaults": {
+  "service_name": "unknown_service",
+  "capture_content": true,
+  "redaction_policy": "default-v1",
+  "path_prefixes": [
+   "/v1"
+  ],
+  "queue_size": 1024,
+  "queue_bytes": 67108864,
+  "max_capture_bytes": 4194304,
+  "schedule_delay_ms": 200,
+  "export_timeout_ms": 5000,
+  "retry_ttl_ms": 120000,
+  "pending_tool_ttl_ms": 300000,
+  "max_export_attempts": 3
+ },
+ "env": {
+  "api_key": "AELIO_API_KEY",
+  "endpoint": "AELIO_ENDPOINT",
+  "service_name": "AELIO_SERVICE_NAME",
+  "service_version": "AELIO_SERVICE_VERSION",
+  "environment": "AELIO_ENVIRONMENT",
+  "capture_content": "AELIO_CAPTURE_CONTENT"
+ },
+ "invalid": [
+  {
+   "name": "missing_endpoint",
+   "options": {
+    "api_key": "k"
+   },
+   "error": "endpoint"
+  },
+  {
+   "name": "missing_api_key",
+   "options": {
+    "endpoint": "http://127.0.0.1:4318"
+   },
+   "error": "api"
+  },
+  {
+   "name": "relative_url",
+   "options": {
+    "api_key": "k",
+    "endpoint": "collector:4318"
+   },
+   "error": "endpoint"
+  },
+  {
+   "name": "signal_path",
+   "options": {
+    "api_key": "k",
+    "endpoint": "http://127.0.0.1:4318/v1/traces"
+   },
+   "error": "base URL"
+  },
+  {
+   "name": "http_non_loopback",
+   "options": {
+    "api_key": "k",
+    "endpoint": "http://collector.example.com"
+   },
+   "error": "loopback"
+  },
+  {
+   "name": "sandbox_key_external",
+   "options": {
+    "api_key": "sandbox-aelio-key",
+    "endpoint": "https://ingest.example.com"
+   },
+   "error": "sandbox"
+  },
+  {
+   "name": "negative_queue",
+   "options": {
+    "api_key": "k",
+    "endpoint": "http://127.0.0.1:4318",
+    "queue_size": -1
+   },
+   "error": "queue"
+  }
+ ]
+}

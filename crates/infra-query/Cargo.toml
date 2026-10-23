@@ -1,0 +1,28 @@
+[package]
+name = "infra-query"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+arrow = { workspace = true }
+base64 = { workspace = true }
+datafusion = { workspace = true }
+hex = { workspace = true }
+hmac = { workspace = true }
+infra-analytics = { workspace = true }
+infra-model = { workspace = true }
+infra-storage = { workspace = true }
+parquet = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sqlparser = "0.62"
+sha2 = { workspace = true }
+async-trait = "0.1"
+thiserror = { workspace = true }
+tokio = { workspace = true }
+
+[dev-dependencies]
+tempfile = "3"
+tokio = { workspace = true, features = ["rt-multi-thread", "macros"] }

@@ -1,0 +1,387 @@
+{
+  "review_date": "2026-10-21",
+  "scope": "Digests of key inspected source and pinned fixture files; not a claim of exhaustive code review.",
+  "repositories": [
+    {
+      "alias": "S",
+      "path": "/home/sanjith/Aelioscope",
+      "head": "1f8cf533ad643d47caf0a1d8803d9e8a9e25c935",
+      "working_tree": [],
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 3236,
+          "sha256": "eb960964f15ecd0d98f48f79862b0360b0097f6f4e543813953c7974cadfdd4f"
+        },
+        {
+          "path": "Docs/agent/04-wire-contract.md",
+          "bytes": 19396,
+          "sha256": "8d737a14a397050a119c92745762c73986cdf9262628fe7fd93468f0af31d935"
+        },
+        {
+          "path": "Docs/agent/STATUS.md",
+          "bytes": 12860,
+          "sha256": "6029e5b05161cda225f0aa499ce8853a3aa13ee92b384737362cdcc9f95d5ceb"
+        },
+        {
+          "path": "packages/python/src/aelio/exporter.py",
+          "bytes": 14880,
+          "sha256": "48e6a53ec8d5798b4b95e0f1a291d33097e4156f1337f32911e54302875538ad"
+        },
+        {
+          "path": "packages/python/src/aelio/wire.py",
+          "bytes": 10439,
+          "sha256": "9ef6a87a7c2e7649aef5c90945510b6095d4729cba47c6662ca76ffb1043a5a2"
+        },
+        {
+          "path": "packages/python/src/aelio/config.py",
+          "bytes": 8065,
+          "sha256": "352af8c5ec359f5dc9f3c5e9c1d76e4f7efb5258cd1f7ef098fed1b32355e0c5"
+        },
+        {
+          "path": "packages/node/src/exporter.ts",
+          "bytes": 10383,
+          "sha256": "44b56d3389b533a181b7da3795225e9ee028dc94f93d920841fb3cfe1f52d47d"
+        },
+        {
+          "path": "packages/node/src/config.ts",
+          "bytes": 7748,
+          "sha256": "92875387b1f3746ad00f5989ce4789ff488e1598e649a08115693b0de53c84ae"
+        },
+        {
+          "path": "sandbox/aelio_sandbox/collector.py",
+          "bytes": 22124,
+          "sha256": "de19877f4d63350ab2351dbf9f9f901cd262e27e65513dc2c820655e3b7bc4b7"
+        },
+        {
+          "path": "tests/contract/test_contract_corpus.py",
+          "bytes": 4194,
+          "sha256": "8da4bc34f22574284219e63a5350623f6c738cfc7bacafd97968ff4b06349e3d"
+        },
+        {
+          "path": "packages/python/tests/test_integration_export.py",
+          "bytes": 17573,
+          "sha256": "3bbb6fa9cdae3e65b094ac8501d98e4bf95cd7ed3080168818edc00acd78d6e3"
+        },
+        {
+          "path": "contracts/fixtures/canonical/jcs.json",
+          "bytes": 3827,
+          "sha256": "672f1bb04187e38c6df876b73b75341c19a15d925181d559bba0c3a380b8a750"
+        },
+        {
+          "path": "contracts/fixtures/canonical/seed-vectors.json",
+          "bytes": 5276,
+          "sha256": "eb4d72420c2af267cdf489b63a3d73610d0552a1fa018b91dca282fe18852ee0"
+        },
+        {
+          "path": "contracts/fixtures/config.json",
+          "bytes": 1726,
+          "sha256": "2ccd32d1a0ce73199e1ee8bc23e633704458fb41763d9e608f57afc256e24331"
+        },
+        {
+          "path": "contracts/fixtures/envelopes/corpus.json",
+          "bytes": 18352,
+          "sha256": "c81f58e02462a4edbc50c347e772f3ee001cdd0bf57e70e3066a4c94c7d27ff3"
+        },
+        {
+          "path": "contracts/fixtures/providers/echo-equivalence.json",
+          "bytes": 24458,
+          "sha256": "3406b2a2147879561f52f740f6f7d0f62d6ab87a02d253a01b48632dad3be0a2"
+        },
+        {
+          "path": "contracts/fixtures/redaction/default-v1.json",
+          "bytes": 4445,
+          "sha256": "1d0d3b79290259153b6aa05d80329dfe6dd022d774e296fef5d3d4918559a10d"
+        },
+        {
+          "path": "contracts/fixtures/streams/sse.json",
+          "bytes": 13350,
+          "sha256": "35fbea2221368a1365e9d6b2e27ab0625393839dca5154cc4016085b0f9a33db"
+        },
+        {
+          "path": "contracts/fixtures/usage/usage.json",
+          "bytes": 3181,
+          "sha256": "ffc8be13a02a114b052e85206591fc47b4b0a904ebd95e367a653afef29519b7"
+        },
+        {
+          "path": "contracts/schema/0.2/fields.json",
+          "bytes": 7083,
+          "sha256": "036d6f5cbb3853ec5a3795bccf4ac9702b64181e7575c5d22dd3b3959e5cfb59"
+        }
+      ]
+    },
+    {
+      "alias": "O",
+      "path": "/home/sanjith/openwit-private/openwit-private",
+      "head": "f123669a1f58019cdf167d65499e384599d92ed9",
+      "working_tree": [
+        "?? openwit-v1/"
+      ],
+      "files": [
+        {
+          "path": "Cargo.toml",
+          "bytes": 7081,
+          "sha256": "9178a46812227196dff6262d301dd8efecf5e5022061ec6262dc6737c864337f"
+        },
+        {
+          "path": "Cargo.lock",
+          "bytes": 196680,
+          "sha256": "2d760fb2f17794b485af2ff26f5c72e1ae0c5290fe1ff878ba7b945c4a489f11"
+        },
+        {
+          "path": "README.md",
+          "bytes": 28004,
+          "sha256": "388b07df895ffe573bf7c0844400e02fb4b1a6805e17e55694e1037024c49a41"
+        },
+        {
+          "path": "src/openwit-http/src/otlp_handlers.rs",
+          "bytes": 11227,
+          "sha256": "99fc8f17634eee1c4a146955e2841d63082103663ff8cf0c3201ab47044782a8"
+        },
+        {
+          "path": "src/openwit-grpc/src/wal.rs",
+          "bytes": 14698,
+          "sha256": "9a0fde3066cc09eaa28279a7c54d60400b7616b164b4a9a16e78663571db6e4d"
+        },
+        {
+          "path": "src/openwit-storage/src/parquet_writer.rs",
+          "bytes": 12529,
+          "sha256": "7c8ba6cdf6be4496944e89fb62a0eed376f8859bc4d708c1095518807c203e10"
+        },
+        {
+          "path": "src/openwit-storage/src/lib.rs",
+          "bytes": 192,
+          "sha256": "e79d5896f9ff5f961bae30478194e49224ed5deea9ba546b5aa915a59a9cd5d4"
+        },
+        {
+          "path": "src/openwit_ingestion/src/arrow_transform.rs",
+          "bytes": 30388,
+          "sha256": "093531feea5b3894a53654f46968f1b6668b924823fd8010f8b793ff75665c95"
+        },
+        {
+          "path": "src/openwit-search/src/query_engine.rs",
+          "bytes": 9218,
+          "sha256": "170ec3155ad60f9cba46f3a37a0471357a01320cdccd2e6c9646f3d1e87d6b2a"
+        },
+        {
+          "path": "src/openwit-search/src/optimizations/partition_pruning.rs",
+          "bytes": 2003,
+          "sha256": "bf5e72a4d6a5b6c5752c900ddce8f58587a06b0a079cf8325ef413da7a5294de"
+        },
+        {
+          "path": "src/openwit-search/src/optimizations/query_cache.rs",
+          "bytes": 3451,
+          "sha256": "b5cffc0cf4235b773563521f37e9ab6db63e1b2612237455cf888e577e68200b"
+        },
+        {
+          "path": "src/openwit-postgres/src/batch_tracker.rs",
+          "bytes": 33996,
+          "sha256": "d4b5ecd6bbc5ecd67d5b0d5e8bc1ccb89189eb349e83c41dd3ba13a36ce31923"
+        },
+        {
+          "path": "src/openwit-janitor/src/wal_cleanup.rs",
+          "bytes": 6313,
+          "sha256": "7e9768c9e9509d4ec1c8bd139218a4cff3d091773b616cd28cbc5698ec551619"
+        }
+      ]
+    },
+    {
+      "alias": "F",
+      "path": "/home/sanjith/AelioFable",
+      "head": "8c3f9cef6700e91d44a4acb16646107cc602aa69",
+      "working_tree": [
+        " M docs/contracts.md"
+      ],
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 25230,
+          "sha256": "a1a0f454d57ec3764126ce58b231f3d3d24b31c9ee24ea509fedc15c19606985"
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 816,
+          "sha256": "90a3ff5c368959b758c52b4bb7f4c45497ab5f81c1abf5589aeda729024cce34"
+        },
+        {
+          "path": "pyproject.toml",
+          "bytes": 2753,
+          "sha256": "c944ba031e5a6a66c17152aff71649d3f790b4d7e71eba7a03a8c0cc4ed756fa"
+        },
+        {
+          "path": "docs/contracts.md",
+          "bytes": 31541,
+          "sha256": "47f92d1de4d3f346731da7a0b928edb6f7265050564d4cf464121e6971fbe7c6"
+        },
+        {
+          "path": "docs/REPAIR-REPORT.md",
+          "bytes": 119740,
+          "sha256": "b874e634cbb356ba4eb9d9426462fe867c7314c7bfe85dcb8c00a1530e5c7462"
+        },
+        {
+          "path": "aelio/store.py",
+          "bytes": 11896,
+          "sha256": "a4ee160bbd2473c629fbe11f40d5e78fdd21dfd41cdaaba0bf72485b872c17d5"
+        },
+        {
+          "path": "aelio/events.py",
+          "bytes": 33307,
+          "sha256": "0f930b3efb6b38d23aad78d53d4dd0243fd0046338a836b0bc961a6e5608e561"
+        },
+        {
+          "path": "aelio/intake.py",
+          "bytes": 21459,
+          "sha256": "9c15157eb00582832cec58395972107bc4a401a13b07b3e04f88a3d8ec3c0d7a"
+        },
+        {
+          "path": "aelio/ingest.py",
+          "bytes": 15995,
+          "sha256": "9030a55bfb98aa0a6458e995d518e14028b23224fcf3a728d06456e67bdb76b5"
+        },
+        {
+          "path": "aelio/canonical.py",
+          "bytes": 25962,
+          "sha256": "39d4e2c73a1cd2f6399e6747dd06a28c224b4b2bf7842c00dd03963ad72d41f9"
+        },
+        {
+          "path": "aelio/analytics.py",
+          "bytes": 59636,
+          "sha256": "3da529560dc705860280dfba133172df1c4423a587dbbefe6f95ed5d535790e5"
+        },
+        {
+          "path": "aelio/evgraph.py",
+          "bytes": 23237,
+          "sha256": "a61dc51560842edaef626798db470e3f1156f6943470b6197a1a72d2a50a1558"
+        },
+        {
+          "path": "aelio/pricing.py",
+          "bytes": 4908,
+          "sha256": "4a9edf8dfd5bcb40f85e8cc73256644bae57cc599b6dbe46c5790ac8135be14c"
+        },
+        {
+          "path": "aelio/snapshots.py",
+          "bytes": 13442,
+          "sha256": "264f60020dbcf9d55b00290ae4e3d5775993d6426489e64f386af32196af91dc"
+        },
+        {
+          "path": "tests/test_variant_identity.py",
+          "bytes": 7853,
+          "sha256": "011914062933226c9314481dc9a162626bcaf97bc13f83bd08f6637e9f72f6bd"
+        },
+        {
+          "path": "tests/test_durability.py",
+          "bytes": 12473,
+          "sha256": "8a3a3893bf7b5c54ef8cbfe083f553f5b12d3f7d1635f745eb9b47d25ec31e45"
+        },
+        {
+          "path": "tests/test_analytics_snapshots.py",
+          "bytes": 20023,
+          "sha256": "d7cb9ca592fdbae3f0639a7de10ba7ccc87ea52c345f895343239ff9e1da8019"
+        }
+      ]
+    },
+    {
+      "alias": "V",
+      "path": "/home/sanjith/astrolobe",
+      "head": "82a9ead3dab1fede368132324f212a10cda3d0df",
+      "working_tree": [],
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 24851,
+          "sha256": "192383cef92e5394e81ace7ce59a9abb57315ef6fb78752cd7ae9fcc24afaeb5"
+        },
+        {
+          "path": "Cargo.toml",
+          "bytes": 513,
+          "sha256": "7c0d7f49516fea0170be3a5bcc4a0f9e12e7019825b2fc229ae8bd0e8c5c60a6"
+        },
+        {
+          "path": "Cargo.lock",
+          "bytes": 36158,
+          "sha256": "97186a01e986d7d03f3c41ca516754c41fdffb77684d54f311d62e18534296d4"
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "crates/ll-format/Cargo.toml",
+          "bytes": 372,
+          "sha256": "47a286c6655e03c7bc47eb3bbf1fd671cb51bd881d115fe7507ee2bef6d7df4b"
+        },
+        {
+          "path": "crates/ll-format/src/file.rs",
+          "bytes": 13752,
+          "sha256": "a7fe18733597cf93b15ac936e1c3819cea7fccfce962554b024b39e8b1e999f2"
+        },
+        {
+          "path": "crates/ll-format/src/preamble.rs",
+          "bytes": 3196,
+          "sha256": "60b493b6df097d021395c859592f9ed04e59b4d2c0101eb958428a6b89963815"
+        },
+        {
+          "path": "crates/ll-format/src/types.rs",
+          "bytes": 7653,
+          "sha256": "dca052f3f9c8535f55af5f7d0130ee7bd4b86a007cddc2cfc02d5af5434fd242"
+        },
+        {
+          "path": "crates/ll-format/src/footer.rs",
+          "bytes": 8854,
+          "sha256": "83ca0902f904fda4b477b3472a317423e3119f3325e648f58cf6424c743c5db1"
+        },
+        {
+          "path": "crates/ll-format/src/column.rs",
+          "bytes": 21582,
+          "sha256": "3c1e787cd8c08e482f94306b6bf3a03f5e033a9e96ce3da8eedf8ce006769eda"
+        },
+        {
+          "path": "crates/ll-format/tests/corruption.rs",
+          "bytes": 1660,
+          "sha256": "92908cd82eca1e0c2d1746117c4195094b5e5b1aeb259cdad44a71560c300f5d"
+        },
+        {
+          "path": "crates/ll-wal/src/wal.rs",
+          "bytes": 5936,
+          "sha256": "deabd734ab2b78049a4a9997813f1be04e7d3863c19322e2edb13b469fb99b16"
+        },
+        {
+          "path": "crates/ll-engine/src/engine.rs",
+          "bytes": 15197,
+          "sha256": "4f6c021cf7f40a6a9c484c9dcbbe747c4bfbe3ec2d8df59d874c87d6dc98067d"
+        },
+        {
+          "path": "crates/ll-engine/tests/sim.rs",
+          "bytes": 5155,
+          "sha256": "e8dcc05bb848d4f0710ac70f468ab7cc48653b561594111f1ffbd3f0a76de7de"
+        },
+        {
+          "path": "crates/ll-catalog/src/catalog.rs",
+          "bytes": 8507,
+          "sha256": "e846e8e276bdf0819f21be93eab93706baee1f6da540bb0d9816d1d265de0a7b"
+        },
+        {
+          "path": "crates/ll-query/src/database.rs",
+          "bytes": 23058,
+          "sha256": "dea958b53083d85a78c934d113cc4c77cac41028cd3fe2fd7ba2aca57feea699"
+        },
+        {
+          "path": "crates/ll-query/src/exec.rs",
+          "bytes": 21772,
+          "sha256": "5e69af1cd3f4e1852003e58c59d0429e7d360f244c7d2f5f83a2f01cb3e0a31f"
+        },
+        {
+          "path": "crates/ll-query/tests/recovery.rs",
+          "bytes": 3428,
+          "sha256": "cf99aadd906e0d5c89d9427f7dd61ea9f47ad44df12d7cc3b5cd5206100ecc42"
+        },
+        {
+          "path": "crates/ll-server/src/lib.rs",
+          "bytes": 15220,
+          "sha256": "d35ae1202847cb885753896593c5972fbd6c33009d361bbfbad1bf12a123ca20"
+        }
+      ]
+    }
+  ]
+}

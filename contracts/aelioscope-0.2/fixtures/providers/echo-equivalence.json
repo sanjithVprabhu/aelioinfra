@@ -1,0 +1,1024 @@
+{
+ "note": "Goldens from the Python SDK under default-v1; echo pairs [output index, next input index] must hash equal.",
+ "cases": [
+  {
+   "name": "chat_weather_tools",
+   "api": "openai.chat_completions",
+   "request": {
+    "model": "m",
+    "messages": [
+     {
+      "role": "system",
+      "content": "You are a sandbox weather agent."
+     },
+     {
+      "role": "user",
+      "content": "What is the weather in Chennai and Pune?"
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "get_weather",
+       "description": "Return deterministic sandbox weather",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "city": {
+          "type": "string",
+          "enum": [
+           "Chennai",
+           "Pune"
+          ]
+         }
+        },
+        "required": [
+         "city"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ]
+   },
+   "response": {
+    "id": "c1",
+    "model": "m-r",
+    "choices": [
+     {
+      "index": 0,
+      "finish_reason": "tool_calls",
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "refusal": null,
+       "tool_calls": [
+        {
+         "id": "call_chennai",
+         "type": "function",
+         "function": {
+          "name": "get_weather",
+          "arguments": "{\"city\":\"Chennai\"}"
+         }
+        },
+        {
+         "id": "call_pune",
+         "type": "function",
+         "function": {
+          "name": "get_weather",
+          "arguments": "{ \"city\" : \"Pune\" }"
+         }
+        }
+       ]
+      }
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 100,
+     "completion_tokens": 20,
+     "prompt_tokens_details": {
+      "cached_tokens": 40
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 5
+     }
+    }
+   },
+   "next_request": {
+    "model": "m",
+    "messages": [
+     {
+      "role": "developer",
+      "content": "You are a sandbox weather agent. Date 2026-10-06."
+     },
+     {
+      "role": "user",
+      "content": "What is the weather in Chennai and Pune?"
+     },
+     {
+      "role": "assistant",
+      "tool_calls": [
+       {
+        "id": "call_chennai",
+        "type": "function",
+        "function": {
+         "name": "get_weather",
+         "arguments": "{\"city\": \"Chennai\"}"
+        }
+       },
+       {
+        "id": "call_pune",
+        "type": "function",
+        "function": {
+         "name": "get_weather",
+         "arguments": "{\"city\":\"Pune\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "tool_call_id": "call_chennai",
+      "content": "{\"city\":\"Chennai\",\"condition\":\"sunny\",\"temp_c\":31}"
+     },
+     {
+      "role": "tool",
+      "tool_call_id": "call_pune",
+      "content": [
+       {
+        "type": "text",
+        "text": "{\"city\":\"Pune\",\"condition\":\"cloudy\",\"temp_c\":26}"
+       }
+      ]
+     }
+    ]
+   },
+   "echo": [
+    [
+     0,
+     2
+    ]
+   ],
+   "expected": {
+    "request_inputs": [
+     {
+      "hash": "c_2749b0086550034ee9da5d935920210c",
+      "body": "{\"parts\":[{\"text\":\"You are a sandbox weather agent.\",\"type\":\"text\"}],\"role\":\"system\"}",
+      "redacted": false
+     },
+     {
+      "hash": "c_c1b40cfa8e9b486321d939434f81fdd0",
+      "body": "{\"parts\":[{\"text\":\"What is the weather in Chennai and Pune?\",\"type\":\"text\"}],\"role\":\"user\"}",
+      "redacted": false
+     }
+    ],
+    "tool_defs": {
+     "hash": "c_881ecfc7a6d38a72d526a7788335e3a8",
+     "body": "{\"tools\":[{\"description\":\"Return deterministic sandbox weather\",\"name\":\"get_weather\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"city\":{\"enum\":[\"Chennai\",\"Pune\"],\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"}}]}"
+    },
+    "outputs": [
+     {
+      "hash": "c_5bc03b85c1a9baac6f4e5b68c53fd6d6",
+      "body": "{\"parts\":[{\"args\":\"{\\\"city\\\":\\\"Chennai\\\"}\",\"id\":\"call_chennai\",\"name\":\"get_weather\",\"type\":\"tool_call\"},{\"args\":\"{\\\"city\\\":\\\"Pune\\\"}\",\"id\":\"call_pune\",\"name\":\"get_weather\",\"type\":\"tool_call\"}],\"role\":\"assistant\"}",
+      "redacted": false
+     }
+    ],
+    "tool_calls": [
+     [
+      "call_chennai",
+      "get_weather",
+      "c_5bc03b85c1a9baac6f4e5b68c53fd6d6"
+     ],
+     [
+      "call_pune",
+      "get_weather",
+      "c_5bc03b85c1a9baac6f4e5b68c53fd6d6"
+     ]
+    ],
+    "finish_reason": "tool_calls",
+    "usage": {
+     "input_tokens": 60,
+     "cache_read_tokens": 40,
+     "output_tokens": 20,
+     "reasoning_tokens": 5
+    },
+    "usage_raw": "{\"completion_tokens\":20,\"completion_tokens_details\":{\"reasoning_tokens\":5},\"prompt_tokens\":100,\"prompt_tokens_details\":{\"cached_tokens\":40}}",
+    "next_inputs": [
+     "c_53df44451312738e4de716990576018a",
+     "c_c1b40cfa8e9b486321d939434f81fdd0",
+     "c_5bc03b85c1a9baac6f4e5b68c53fd6d6",
+     "c_00b55992596f7afb9c064dd220d992ff",
+     "c_ab1af36c13a0a8ecdba3fb8f347ad42c"
+    ]
+   }
+  },
+  {
+   "name": "chat_multi_choice",
+   "api": "openai.chat_completions",
+   "request": {
+    "model": "m",
+    "n": 2,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Say hi"
+     }
+    ]
+   },
+   "response": {
+    "id": "c2",
+    "choices": [
+     {
+      "index": 1,
+      "finish_reason": "stop",
+      "message": {
+       "role": "assistant",
+       "content": "Hello!"
+      }
+     },
+     {
+      "index": 0,
+      "finish_reason": "stop",
+      "message": {
+       "role": "assistant",
+       "content": "Hi."
+      }
+     }
+    ]
+   },
+   "next_request": {
+    "model": "m",
+    "messages": [
+     {
+      "role": "user",
+      "content": "Say hi"
+     },
+     {
+      "role": "assistant",
+      "content": "Hello!"
+     },
+     {
+      "role": "user",
+      "content": "Again"
+     }
+    ]
+   },
+   "echo": [
+    [
+     1,
+     1
+    ]
+   ],
+   "expected": {
+    "request_inputs": [
+     {
+      "hash": "c_4bf75705c2db2510bc9cd4b649a55e5f",
+      "body": "{\"parts\":[{\"text\":\"Say hi\",\"type\":\"text\"}],\"role\":\"user\"}",
+      "redacted": false
+     }
+    ],
+    "tool_defs": null,
+    "outputs": [
+     {
+      "hash": "c_05ada7b5627d465b418c1bf6d8fd336e",
+      "body": "{\"parts\":[{\"text\":\"Hi.\",\"type\":\"text\"}],\"role\":\"assistant\"}",
+      "redacted": false
+     },
+     {
+      "hash": "c_7c1c0c20045a06b79d2133bd04763cb2",
+      "body": "{\"parts\":[{\"text\":\"Hello!\",\"type\":\"text\"}],\"role\":\"assistant\"}",
+      "redacted": false
+     }
+    ],
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "usage": null,
+    "usage_raw": null,
+    "next_inputs": [
+     "c_4bf75705c2db2510bc9cd4b649a55e5f",
+     "c_7c1c0c20045a06b79d2133bd04763cb2",
+     "c_348ae4dcef9b5bc8a65bdd6375c296b6"
+    ]
+   }
+  },
+  {
+   "name": "anthropic_tools_mixed_results_thinking",
+   "api": "anthropic.messages",
+   "request": {
+    "model": "m",
+    "max_tokens": 10,
+    "system": [
+     {
+      "type": "text",
+      "text": "You are a sandbox weather agent.",
+      "cache_control": {
+       "type": "ephemeral"
+      }
+     }
+    ],
+    "messages": [
+     {
+      "role": "user",
+      "content": "What is the weather in Chennai and Pune?"
+     }
+    ],
+    "tools": [
+     {
+      "name": "get_weather",
+      "description": "Return deterministic sandbox weather",
+      "input_schema": {
+       "type": "object",
+       "properties": {
+        "city": {
+         "type": "string",
+         "enum": [
+          "Chennai",
+          "Pune"
+         ]
+        }
+       },
+       "required": [
+        "city"
+       ],
+       "additionalProperties": false
+      }
+     },
+     {
+      "type": "web_search_20250305",
+      "name": "web_search"
+     }
+    ]
+   },
+   "response": {
+    "id": "msg1",
+    "model": "m-r",
+    "stop_reason": "tool_use",
+    "content": [
+     {
+      "type": "thinking",
+      "thinking": "Need both cities.",
+      "signature": "sig-secret"
+     },
+     {
+      "type": "redacted_thinking",
+      "data": "opaque"
+     },
+     {
+      "type": "text",
+      "text": "Checking."
+     },
+     {
+      "type": "tool_use",
+      "id": "toolu_1",
+      "name": "get_weather",
+      "input": {
+       "city": "Chennai"
+      }
+     },
+     {
+      "type": "tool_use",
+      "id": "toolu_2",
+      "name": "get_weather",
+      "input": {
+       "city": "Pune"
+      }
+     }
+    ],
+    "usage": {
+     "input_tokens": 60,
+     "cache_read_input_tokens": 30,
+     "cache_creation_input_tokens": 10,
+     "output_tokens": 20
+    }
+   },
+   "next_request": {
+    "model": "m",
+    "max_tokens": 10,
+    "system": "You are a sandbox weather agent.",
+    "messages": [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "What is the weather in Chennai and Pune?"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "Need both cities.",
+        "signature": "different-sig"
+       },
+       {
+        "type": "redacted_thinking",
+        "data": "opaque2"
+       },
+       {
+        "type": "text",
+        "text": "Checking."
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "get_weather",
+        "input": {
+         "city": "Chennai"
+        }
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_2",
+        "name": "get_weather",
+        "input": {
+         "city": "Pune"
+        }
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "31 C"
+       },
+       {
+        "type": "text",
+        "text": "and"
+       },
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_2",
+        "content": [
+         {
+          "type": "text",
+          "text": "26 C"
+         }
+        ],
+        "is_error": false
+       }
+      ]
+     }
+    ]
+   },
+   "echo": [
+    [
+     0,
+     2
+    ]
+   ],
+   "expected": {
+    "request_inputs": [
+     {
+      "hash": "c_2749b0086550034ee9da5d935920210c",
+      "body": "{\"parts\":[{\"text\":\"You are a sandbox weather agent.\",\"type\":\"text\"}],\"role\":\"system\"}",
+      "redacted": false
+     },
+     {
+      "hash": "c_c1b40cfa8e9b486321d939434f81fdd0",
+      "body": "{\"parts\":[{\"text\":\"What is the weather in Chennai and Pune?\",\"type\":\"text\"}],\"role\":\"user\"}",
+      "redacted": false
+     }
+    ],
+    "tool_defs": {
+     "hash": "c_68f394da30a6b18cf81bcdc1dde802fc",
+     "body": "{\"tools\":[{\"description\":\"Return deterministic sandbox weather\",\"name\":\"get_weather\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"city\":{\"enum\":[\"Chennai\",\"Pune\"],\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"}},{\"builtin\":true,\"name\":\"web_search\"}]}"
+    },
+    "outputs": [
+     {
+      "hash": "c_fb38dfd509b667eb26a1f25ae8709804",
+      "body": "{\"parts\":[{\"text\":\"Need both cities.\",\"type\":\"reasoning\"},{\"redacted\":true,\"type\":\"reasoning\"},{\"text\":\"Checking.\",\"type\":\"text\"},{\"args\":\"{\\\"city\\\":\\\"Chennai\\\"}\",\"id\":\"toolu_1\",\"name\":\"get_weather\",\"type\":\"tool_call\"},{\"args\":\"{\\\"city\\\":\\\"Pune\\\"}\",\"id\":\"toolu_2\",\"name\":\"get_weather\",\"type\":\"tool_call\"}],\"role\":\"assistant\"}",
+      "redacted": false
+     }
+    ],
+    "tool_calls": [
+     [
+      "toolu_1",
+      "get_weather",
+      "c_fb38dfd509b667eb26a1f25ae8709804"
+     ],
+     [
+      "toolu_2",
+      "get_weather",
+      "c_fb38dfd509b667eb26a1f25ae8709804"
+     ]
+    ],
+    "finish_reason": "tool_calls",
+    "usage": {
+     "input_tokens": 60,
+     "cache_read_tokens": 30,
+     "cache_write_tokens": 10,
+     "output_tokens": 20
+    },
+    "usage_raw": "{\"cache_creation_input_tokens\":10,\"cache_read_input_tokens\":30,\"input_tokens\":60,\"output_tokens\":20}",
+    "next_inputs": [
+     "c_2749b0086550034ee9da5d935920210c",
+     "c_c1b40cfa8e9b486321d939434f81fdd0",
+     "c_fb38dfd509b667eb26a1f25ae8709804",
+     "c_4a90481a2822861e62511ff2cf3dd6dd"
+    ]
+   }
+  },
+  {
+   "name": "responses_reasoning_tools_history",
+   "api": "openai.responses",
+   "request": {
+    "model": "m",
+    "instructions": "You are a sandbox weather agent.",
+    "input": "What is the weather in Chennai and Pune?",
+    "tools": [
+     {
+      "type": "function",
+      "name": "get_weather",
+      "description": "Return deterministic sandbox weather",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "city": {
+         "type": "string",
+         "enum": [
+          "Chennai",
+          "Pune"
+         ]
+        }
+       },
+       "required": [
+        "city"
+       ],
+       "additionalProperties": false
+      },
+      "strict": true
+     },
+     {
+      "type": "web_search"
+     }
+    ]
+   },
+   "response": {
+    "id": "resp1",
+    "status": "completed",
+    "output": [
+     {
+      "type": "reasoning",
+      "id": "rs1",
+      "summary": [
+       {
+        "type": "summary_text",
+        "text": "Look up both."
+       }
+      ],
+      "encrypted_content": "xyz"
+     },
+     {
+      "type": "function_call",
+      "id": "fc1",
+      "call_id": "call_chennai",
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Chennai\"}",
+      "status": "completed"
+     },
+     {
+      "type": "function_call",
+      "id": "fc2",
+      "call_id": "call_pune",
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Pune\"}",
+      "status": "completed"
+     }
+    ],
+    "usage": {
+     "input_tokens": 100,
+     "output_tokens": 20,
+     "output_tokens_details": {
+      "reasoning_tokens": 5
+     }
+    }
+   },
+   "next_request": {
+    "model": "m",
+    "instructions": "You are a sandbox weather agent.",
+    "input": [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "What is the weather in Chennai and Pune?"
+       }
+      ]
+     },
+     {
+      "type": "reasoning",
+      "id": "rs1",
+      "summary": [
+       {
+        "type": "summary_text",
+        "text": "Look up both."
+       }
+      ]
+     },
+     {
+      "type": "function_call",
+      "call_id": "call_chennai",
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Chennai\"}"
+     },
+     {
+      "type": "function_call",
+      "call_id": "call_pune",
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Pune\"}"
+     },
+     {
+      "type": "function_call_output",
+      "call_id": "call_chennai",
+      "output": "31 C"
+     },
+     {
+      "type": "function_call_output",
+      "call_id": "call_pune",
+      "output": "26 C"
+     }
+    ]
+   },
+   "echo": [
+    [
+     0,
+     2
+    ]
+   ],
+   "expected": {
+    "request_inputs": [
+     {
+      "hash": "c_2749b0086550034ee9da5d935920210c",
+      "body": "{\"parts\":[{\"text\":\"You are a sandbox weather agent.\",\"type\":\"text\"}],\"role\":\"system\"}",
+      "redacted": false
+     },
+     {
+      "hash": "c_c1b40cfa8e9b486321d939434f81fdd0",
+      "body": "{\"parts\":[{\"text\":\"What is the weather in Chennai and Pune?\",\"type\":\"text\"}],\"role\":\"user\"}",
+      "redacted": false
+     }
+    ],
+    "tool_defs": {
+     "hash": "c_68f394da30a6b18cf81bcdc1dde802fc",
+     "body": "{\"tools\":[{\"description\":\"Return deterministic sandbox weather\",\"name\":\"get_weather\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"city\":{\"enum\":[\"Chennai\",\"Pune\"],\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"}},{\"builtin\":true,\"name\":\"web_search\"}]}"
+    },
+    "outputs": [
+     {
+      "hash": "c_a4e2e9bfa3d991f3c99380c153b811c2",
+      "body": "{\"parts\":[{\"text\":\"Look up both.\",\"type\":\"reasoning\"},{\"args\":\"{\\\"city\\\":\\\"Chennai\\\"}\",\"id\":\"call_chennai\",\"name\":\"get_weather\",\"type\":\"tool_call\"},{\"args\":\"{\\\"city\\\":\\\"Pune\\\"}\",\"id\":\"call_pune\",\"name\":\"get_weather\",\"type\":\"tool_call\"}],\"role\":\"assistant\"}",
+      "redacted": false
+     }
+    ],
+    "tool_calls": [
+     [
+      "call_chennai",
+      "get_weather",
+      "c_a4e2e9bfa3d991f3c99380c153b811c2"
+     ],
+     [
+      "call_pune",
+      "get_weather",
+      "c_a4e2e9bfa3d991f3c99380c153b811c2"
+     ]
+    ],
+    "finish_reason": "tool_calls",
+    "usage": {
+     "output_tokens": 20,
+     "reasoning_tokens": 5
+    },
+    "usage_raw": "{\"input_tokens\":100,\"output_tokens\":20,\"output_tokens_details\":{\"reasoning_tokens\":5}}",
+    "next_inputs": [
+     "c_2749b0086550034ee9da5d935920210c",
+     "c_c1b40cfa8e9b486321d939434f81fdd0",
+     "c_a4e2e9bfa3d991f3c99380c153b811c2",
+     "c_a647d31be0cf8efc94cb4bbdd31efc46",
+     "c_0bddd6a95bc6b54f24ee108879713e1b"
+    ]
+   }
+  },
+  {
+   "name": "responses_two_assistant_messages",
+   "api": "openai.responses",
+   "request": {
+    "model": "m",
+    "input": [
+     {
+      "role": "user",
+      "content": "go"
+     },
+     {
+      "type": "message",
+      "role": "assistant",
+      "status": "completed",
+      "content": [
+       {
+        "type": "output_text",
+        "text": "First.",
+        "annotations": []
+       }
+      ]
+     },
+     {
+      "type": "function_call",
+      "call_id": "c1",
+      "name": "f",
+      "arguments": "{}"
+     },
+     {
+      "type": "function_call_output",
+      "call_id": "c1",
+      "output": "done"
+     }
+    ]
+   },
+   "response": {
+    "id": "resp2",
+    "status": "completed",
+    "output": [
+     {
+      "type": "message",
+      "id": "m2",
+      "role": "assistant",
+      "status": "completed",
+      "content": [
+       {
+        "type": "output_text",
+        "text": "Second.",
+        "annotations": []
+       }
+      ]
+     }
+    ]
+   },
+   "next_request": {
+    "model": "m",
+    "input": [
+     {
+      "role": "user",
+      "content": "go"
+     },
+     {
+      "type": "message",
+      "role": "assistant",
+      "content": [
+       {
+        "type": "output_text",
+        "text": "First."
+       }
+      ]
+     },
+     {
+      "type": "function_call",
+      "call_id": "c1",
+      "name": "f",
+      "arguments": "{}"
+     },
+     {
+      "type": "function_call_output",
+      "call_id": "c1",
+      "output": "done"
+     },
+     {
+      "type": "message",
+      "role": "assistant",
+      "content": [
+       {
+        "type": "output_text",
+        "text": "Second."
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": "thanks"
+     }
+    ]
+   },
+   "echo": [
+    [
+     0,
+     3
+    ]
+   ],
+   "expected": {
+    "request_inputs": [
+     {
+      "hash": "c_8900e3fcfac6025a0c3a5fac031330de",
+      "body": "{\"parts\":[{\"text\":\"go\",\"type\":\"text\"}],\"role\":\"user\"}",
+      "redacted": false
+     },
+     {
+      "hash": "c_65aabd7351a3f5747c5a955726572da3",
+      "body": "{\"parts\":[{\"text\":\"First.\",\"type\":\"text\"},{\"args\":\"{}\",\"id\":\"c1\",\"name\":\"f\",\"type\":\"tool_call\"}],\"role\":\"assistant\"}",
+      "redacted": false
+     },
+     {
+      "hash": "c_be0b3fa5bcf71958a40a5d5ad2fb22d1",
+      "body": "{\"parts\":[{\"content\":[{\"text\":\"done\",\"type\":\"text\"}],\"id\":\"c1\",\"type\":\"tool_result\"}],\"role\":\"tool\"}",
+      "redacted": false
+     }
+    ],
+    "tool_defs": null,
+    "outputs": [
+     {
+      "hash": "c_9bb8ab6568d38f1f9df5ffdc115e0263",
+      "body": "{\"parts\":[{\"text\":\"Second.\",\"type\":\"text\"}],\"role\":\"assistant\"}",
+      "redacted": false
+     }
+    ],
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "usage": null,
+    "usage_raw": null,
+    "next_inputs": [
+     "c_8900e3fcfac6025a0c3a5fac031330de",
+     "c_65aabd7351a3f5747c5a955726572da3",
+     "c_be0b3fa5bcf71958a40a5d5ad2fb22d1",
+     "c_9bb8ab6568d38f1f9df5ffdc115e0263",
+     "c_da850b081bc773f0329b6f944ca93792"
+    ]
+   }
+  },
+  {
+   "name": "chat_redaction_media_unsafe_args",
+   "api": "openai.chat_completions",
+   "request": {
+    "model": "m",
+    "messages": [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "Email alice@example.com, card 4111 1111 1111 1111, order 1234567890123"
+       },
+       {
+        "type": "image_url",
+        "image_url": {
+         "url": "https://example.com/a.png?sig=sk-proj-abcdefghijklmnopqrstuvwx"
+        }
+       },
+       {
+        "type": "input_audio",
+        "input_audio": {
+         "data": "AAAA"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "response": {
+    "id": "c3",
+    "choices": [
+     {
+      "index": 0,
+      "finish_reason": "tool_calls",
+      "message": {
+       "role": "assistant",
+       "content": "",
+       "tool_calls": [
+        {
+         "id": "t1",
+         "type": "function",
+         "function": {
+          "name": "lookup",
+          "arguments": "{\"password\":\"hunter2\",\"q\":\"call +14155552671\",\"n\":1.0,\"none\":null}"
+         }
+        },
+        {
+         "id": "t2",
+         "type": "function",
+         "function": {
+          "name": "lookup",
+          "arguments": "{not json alice@example.com"
+         }
+        },
+        {
+         "id": "t3",
+         "type": "function",
+         "function": {
+          "name": "lookup",
+          "arguments": "{\"a\":1,\"a\":2}"
+         }
+        },
+        {
+         "id": "t4",
+         "type": "function",
+         "function": {
+          "name": "lookup",
+          "arguments": "{\"big\":123456789012345678901}"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "next_request": {
+    "model": "m",
+    "messages": [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "Email alice@example.com, card 4111 1111 1111 1111, order 1234567890123"
+       },
+       {
+        "type": "image_url",
+        "image_url": {
+         "url": "https://example.com/a.png?sig=sk-proj-abcdefghijklmnopqrstuvwx"
+        }
+       },
+       {
+        "type": "input_audio",
+        "input_audio": {
+         "data": "AAAA"
+        }
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "t1",
+        "type": "function",
+        "function": {
+         "name": "lookup",
+         "arguments": "{\"none\":null,\"n\":1,\"q\":\"call +14155552671\",\"password\":\"hunter2\"}"
+        }
+       },
+       {
+        "id": "t2",
+        "type": "function",
+        "function": {
+         "name": "lookup",
+         "arguments": "{not json alice@example.com"
+        }
+       },
+       {
+        "id": "t3",
+        "type": "function",
+        "function": {
+         "name": "lookup",
+         "arguments": "{\"a\":1,\"a\":2}"
+        }
+       },
+       {
+        "id": "t4",
+        "type": "function",
+        "function": {
+         "name": "lookup",
+         "arguments": "{\"big\":123456789012345678901}"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "echo": [
+    [
+     0,
+     1
+    ]
+   ],
+   "expected": {
+    "request_inputs": [
+     {
+      "hash": "c_40893e045283dd4b8904f1d3385df828",
+      "body": "{\"parts\":[{\"text\":\"Email [EMAIL], card [CARD], order 1234567890123\",\"type\":\"text\"},{\"ref\":\"r_5acea36b5ae1bd3d4bb5be141e929a53\",\"type\":\"image\"},{\"raw_type\":\"input_audio\",\"type\":\"other\"}],\"role\":\"user\"}",
+      "redacted": true
+     }
+    ],
+    "tool_defs": null,
+    "outputs": [
+     {
+      "hash": "c_209a67940aa4eee9a0dd5fe3a7594c4c",
+      "body": "{\"parts\":[{\"args\":\"{\\\"n\\\":1,\\\"none\\\":null,\\\"password\\\":\\\"[SECRET]\\\",\\\"q\\\":\\\"call [PHONE]\\\"}\",\"id\":\"t1\",\"name\":\"lookup\",\"type\":\"tool_call\"},{\"args\":\"{not json [EMAIL]\",\"id\":\"t2\",\"name\":\"lookup\",\"type\":\"tool_call\"},{\"args\":\"{\\\"a\\\":1,\\\"a\\\":2}\",\"id\":\"t3\",\"name\":\"lookup\",\"type\":\"tool_call\"},{\"args\":\"{\\\"big\\\":123456789012345678901}\",\"id\":\"t4\",\"name\":\"lookup\",\"type\":\"tool_call\"}],\"role\":\"assistant\"}",
+      "redacted": true
+     }
+    ],
+    "tool_calls": [
+     [
+      "t1",
+      "lookup",
+      "c_209a67940aa4eee9a0dd5fe3a7594c4c"
+     ],
+     [
+      "t2",
+      "lookup",
+      "c_209a67940aa4eee9a0dd5fe3a7594c4c"
+     ],
+     [
+      "t3",
+      "lookup",
+      "c_209a67940aa4eee9a0dd5fe3a7594c4c"
+     ],
+     [
+      "t4",
+      "lookup",
+      "c_209a67940aa4eee9a0dd5fe3a7594c4c"
+     ]
+    ],
+    "finish_reason": "tool_calls",
+    "usage": null,
+    "usage_raw": null,
+    "next_inputs": [
+     "c_40893e045283dd4b8904f1d3385df828",
+     "c_209a67940aa4eee9a0dd5fe3a7594c4c"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,2687 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AelioInfra",
+    "version": "0.1.0"
+  },
+  "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "request_id",
+              "retryable"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "request_id": {
+                "type": "string"
+              },
+              "retryable": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "Meta": {
+        "type": "object",
+        "required": [
+          "catalog_generation",
+          "accepted_watermark",
+          "projection_watermark",
+          "index_watermark",
+          "generated_at",
+          "warnings",
+          "methods",
+          "next_cursor"
+        ],
+        "properties": {
+          "catalog_generation": {
+            "type": "string"
+          },
+          "accepted_watermark": {
+            "type": "string"
+          },
+          "projection_watermark": {
+            "type": "string"
+          },
+          "index_watermark": {
+            "type": "string"
+          },
+          "generated_at": {
+            "type": "string"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "methods": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "applied_filters": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "Namespace": {
+        "type": "object",
+        "required": [
+          "namespace_id",
+          "service_name",
+          "environment",
+          "project_id",
+          "first_seen",
+          "last_seen"
+        ],
+        "properties": {
+          "namespace_id": {
+            "type": "string"
+          },
+          "service_name": {
+            "type": "string"
+          },
+          "environment": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "string"
+          },
+          "first_seen": {
+            "type": "string"
+          },
+          "last_seen": {
+            "type": "string"
+          }
+        }
+      },
+      "TokenTotals": {
+        "type": "object",
+        "required": [
+          "input",
+          "output",
+          "input_known",
+          "output_known"
+        ],
+        "properties": {
+          "input": {
+            "type": "string"
+          },
+          "output": {
+            "type": "string"
+          },
+          "input_known": {
+            "type": "string"
+          },
+          "output_known": {
+            "type": "string"
+          }
+        }
+      },
+      "Cost": {
+        "type": "object",
+        "required": [
+          "status",
+          "subtotal",
+          "currency",
+          "coverage"
+        ],
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "subtotal": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "currency": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "coverage": {
+            "type": "object",
+            "required": [
+              "known",
+              "eligible"
+            ],
+            "properties": {
+              "known": {
+                "type": "string"
+              },
+              "eligible": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "Case": {
+        "type": "object",
+        "required": [
+          "case_id",
+          "namespace_id",
+          "first_seen",
+          "last_seen",
+          "activity_state",
+          "llm_calls",
+          "tool_observations",
+          "errors",
+          "partial_captures",
+          "tokens",
+          "cost"
+        ],
+        "properties": {
+          "case_id": {
+            "type": "string"
+          },
+          "namespace_id": {
+            "type": "string"
+          },
+          "first_seen": {
+            "type": "string"
+          },
+          "last_seen": {
+            "type": "string"
+          },
+          "activity_state": {
+            "type": "string"
+          },
+          "llm_calls": {
+            "type": "integer"
+          },
+          "tool_observations": {
+            "type": "integer"
+          },
+          "errors": {
+            "type": "integer"
+          },
+          "partial_captures": {
+            "type": "integer"
+          },
+          "case_source": {
+            "type": "string"
+          },
+          "case_confidence_min": {
+            "type": "number"
+          },
+          "session_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tokens": {
+            "$ref": "#/components/schemas/TokenTotals"
+          },
+          "cost": {
+            "$ref": "#/components/schemas/Cost"
+          }
+        }
+      },
+      "ContentCoverage": {
+        "type": "object",
+        "required": [
+          "status",
+          "occurrence_available",
+          "occurrence_eligible",
+          "unique_available",
+          "unique_eligible",
+          "pending"
+        ],
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "occurrence_available": {
+            "type": "integer"
+          },
+          "occurrence_eligible": {
+            "type": "integer"
+          },
+          "unique_available": {
+            "type": "integer"
+          },
+          "unique_eligible": {
+            "type": "integer"
+          },
+          "pending": {
+            "type": "integer"
+          }
+        }
+      },
+      "CaseDetail": {
+        "type": "object",
+        "required": [
+          "case_id",
+          "spans",
+          "content_coverage",
+          "revision"
+        ],
+        "properties": {
+          "case_id": {
+            "type": "string"
+          },
+          "spans": {
+            "type": "integer"
+          },
+          "content_coverage": {
+            "$ref": "#/components/schemas/ContentCoverage"
+          },
+          "revision": {
+            "type": "string"
+          }
+        }
+      },
+      "ContentRef": {
+        "type": "object",
+        "required": [
+          "hash",
+          "ordinal",
+          "availability"
+        ],
+        "properties": {
+          "hash": {
+            "type": "string"
+          },
+          "ordinal": {
+            "type": "integer"
+          },
+          "availability": {
+            "type": "string"
+          }
+        }
+      },
+      "Span": {
+        "type": "object",
+        "required": [
+          "span_id",
+          "span_kind",
+          "start_ns",
+          "end_ns",
+          "start_time",
+          "duration_ms",
+          "timing_source",
+          "status_code",
+          "inputs",
+          "outputs",
+          "tool_definitions",
+          "extra_attributes"
+        ],
+        "properties": {
+          "span_id": {
+            "type": "string"
+          },
+          "span_kind": {
+            "type": "string"
+          },
+          "start_ns": {
+            "type": "string"
+          },
+          "end_ns": {
+            "type": "string"
+          },
+          "start_time": {
+            "type": "string"
+          },
+          "duration_ms": {
+            "type": "string"
+          },
+          "timing_source": {
+            "type": "string"
+          },
+          "status_code": {
+            "type": "integer"
+          },
+          "model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "usage": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "status": {
+                "type": "string"
+              },
+              "input_tokens": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "output_tokens": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ContentRef"
+            }
+          },
+          "outputs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ContentRef"
+            }
+          },
+          "tool_definitions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ContentRef"
+            }
+          },
+          "extra_attributes": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "Graph": {
+        "type": "object",
+        "required": [
+          "nodes",
+          "edges",
+          "roots",
+          "unresolved",
+          "cross_case_candidates",
+          "omitted_nodes",
+          "truncated",
+          "algorithm_version"
+        ],
+        "properties": {
+          "nodes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "kind",
+                "label",
+                "span_id"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "span_id": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "edges": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "source",
+                "target",
+                "relation",
+                "provenance",
+                "confidence",
+                "evidence"
+              ],
+              "properties": {
+                "source": {
+                  "type": "string"
+                },
+                "target": {
+                  "type": "string"
+                },
+                "relation": {
+                  "type": "string"
+                },
+                "provenance": {
+                  "type": "string"
+                },
+                "confidence": {
+                  "type": "number"
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "roots": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "unresolved": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cross_case_candidates": {
+            "type": "integer"
+          },
+          "omitted_nodes": {
+            "type": "integer"
+          },
+          "truncated": {
+            "type": "boolean"
+          },
+          "algorithm_version": {
+            "type": "string"
+          }
+        }
+      },
+      "Content": {
+        "type": "object",
+        "required": [
+          "hash",
+          "kind",
+          "byte_len",
+          "availability",
+          "body",
+          "redaction_policy",
+          "first_accepted_at",
+          "expires_at"
+        ],
+        "properties": {
+          "hash": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "byte_len": {
+            "type": "integer"
+          },
+          "availability": {
+            "type": "string"
+          },
+          "body": {},
+          "redaction_policy": {
+            "type": "string"
+          },
+          "first_accepted_at": {
+            "type": "string"
+          },
+          "expires_at": {
+            "type": "string"
+          }
+        }
+      },
+      "SearchHit": {
+        "type": "object",
+        "required": [
+          "namespace_id",
+          "wire_schema_version",
+          "redaction_policy",
+          "hash",
+          "snippet",
+          "cases",
+          "availability",
+          "expires_at"
+        ],
+        "properties": {
+          "namespace_id": {
+            "type": "string"
+          },
+          "wire_schema_version": {
+            "type": "string"
+          },
+          "redaction_policy": {
+            "type": "string"
+          },
+          "hash": {
+            "type": "string"
+          },
+          "snippet": {
+            "type": "string"
+          },
+          "cases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "availability": {
+            "type": "string"
+          },
+          "expires_at": {
+            "type": "string"
+          }
+        }
+      },
+      "SearchResult": {
+        "type": "object",
+        "required": [
+          "hits",
+          "exhaustive",
+          "scanned_bytes"
+        ],
+        "properties": {
+          "hits": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SearchHit"
+            }
+          },
+          "exhaustive": {
+            "type": "boolean"
+          },
+          "scanned_bytes": {
+            "type": "string"
+          }
+        }
+      },
+      "QueryResult": {
+        "type": "object",
+        "required": [
+          "columns",
+          "rows"
+        ],
+        "properties": {
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "type",
+                "unit"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "unit": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "array"
+            }
+          }
+        }
+      },
+      "ExportJob": {
+        "type": "object",
+        "required": [
+          "job_id",
+          "state",
+          "kind",
+          "format",
+          "rows",
+          "bytes",
+          "checksum_sha256",
+          "wire_schema_versions",
+          "normalizer_versions",
+          "expires_at_ns",
+          "progress",
+          "safe_error"
+        ],
+        "properties": {
+          "job_id": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "string"
+          },
+          "bytes": {
+            "type": "string"
+          },
+          "checksum_sha256": {
+            "type": "string"
+          },
+          "wire_schema_versions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "normalizer_versions": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "expires_at_ns": {
+            "type": "string"
+          },
+          "progress": {
+            "type": "string"
+          },
+          "safe_error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "ApiKey": {
+        "type": "object",
+        "required": [
+          "key_id",
+          "kind",
+          "status"
+        ],
+        "properties": {
+          "key_id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "CreatedKey": {
+        "type": "object",
+        "required": [
+          "key_id",
+          "kind",
+          "token",
+          "secret_shown_once"
+        ],
+        "properties": {
+          "key_id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "token": {
+            "type": "string"
+          },
+          "secret_shown_once": {
+            "type": "boolean"
+          }
+        }
+      },
+      "KeyRevocation": {
+        "type": "object",
+        "required": [
+          "state"
+        ],
+        "properties": {
+          "state": {
+            "type": "string"
+          }
+        }
+      },
+      "DeletionResult": {
+        "type": "object",
+        "required": [
+          "deletion_epoch",
+          "state"
+        ],
+        "properties": {
+          "deletion_epoch": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          }
+        }
+      },
+      "RetentionPolicy": {
+        "type": "object",
+        "required": [
+          "policy_epoch",
+          "facts_days",
+          "content_days"
+        ],
+        "properties": {
+          "policy_epoch": {
+            "type": "string"
+          },
+          "facts_days": {
+            "type": "integer"
+          },
+          "content_days": {
+            "type": "integer"
+          }
+        }
+      },
+      "SpanDrop": {
+        "type": "object",
+        "required": [
+          "spans_removed"
+        ],
+        "properties": {
+          "spans_removed": {
+            "type": "string"
+          }
+        }
+      },
+      "BodyPurge": {
+        "type": "object",
+        "required": [
+          "bodies_removed"
+        ],
+        "properties": {
+          "bodies_removed": {
+            "type": "string"
+          }
+        }
+      },
+      "MarkerGc": {
+        "type": "object",
+        "required": [
+          "markers_removed"
+        ],
+        "properties": {
+          "markers_removed": {
+            "type": "string"
+          }
+        }
+      },
+      "ConsoleLogin": {
+        "type": "object",
+        "required": [
+          "token",
+          "expires_in"
+        ],
+        "properties": {
+          "token": {
+            "type": "string"
+          },
+          "expires_in": {
+            "type": "string"
+          }
+        }
+      },
+      "DataHealth": {
+        "type": "object",
+        "required": [
+          "accepted_watermark",
+          "deletion_epoch",
+          "receipts",
+          "rejections",
+          "lags",
+          "references",
+          "unknown_attributes"
+        ],
+        "properties": {
+          "accepted_watermark": {
+            "type": "string"
+          },
+          "deletion_epoch": {
+            "type": "string"
+          },
+          "receipts": {
+            "type": "object",
+            "required": [
+              "traces_accepted",
+              "traces_duplicate",
+              "traces_rejected",
+              "traces_refused",
+              "logs_accepted",
+              "logs_duplicate",
+              "logs_rejected",
+              "logs_refused"
+            ],
+            "properties": {
+              "traces_accepted": {
+                "type": "string"
+              },
+              "traces_duplicate": {
+                "type": "string"
+              },
+              "traces_rejected": {
+                "type": "string"
+              },
+              "traces_refused": {
+                "type": "string"
+              },
+              "logs_accepted": {
+                "type": "string"
+              },
+              "logs_duplicate": {
+                "type": "string"
+              },
+              "logs_rejected": {
+                "type": "string"
+              },
+              "logs_refused": {
+                "type": "string"
+              }
+            }
+          },
+          "rejections": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "lags": {
+            "type": "object",
+            "required": [
+              "index_generations"
+            ],
+            "properties": {
+              "index_generations": {
+                "type": "string"
+              },
+              "inbox_span_oldest_s": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "inbox_content_oldest_s": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "backup_age_s": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "recovery_age_s": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "references": {
+            "type": "object",
+            "required": [
+              "eligible",
+              "available",
+              "missing",
+              "pending",
+              "expired",
+              "unavailable"
+            ],
+            "properties": {
+              "eligible": {
+                "type": "string"
+              },
+              "available": {
+                "type": "string"
+              },
+              "missing": {
+                "type": "string"
+              },
+              "pending": {
+                "type": "string"
+              },
+              "expired": {
+                "type": "string"
+              },
+              "unavailable": {
+                "type": "string"
+              }
+            }
+          },
+          "unknown_attributes": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "CreateKeyRequest": {
+        "type": "object",
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string"
+          }
+        }
+      },
+      "RevokeKeyRequest": {
+        "type": "object",
+        "required": [
+          "key_id"
+        ],
+        "properties": {
+          "key_id": {
+            "type": "string"
+          }
+        }
+      },
+      "DeletionRequest": {
+        "type": "object",
+        "required": [
+          "namespace_id",
+          "case_id"
+        ],
+        "properties": {
+          "namespace_id": {
+            "type": "string"
+          },
+          "case_id": {
+            "type": "string"
+          }
+        }
+      },
+      "RetentionRequest": {
+        "type": "object",
+        "required": [
+          "facts_days",
+          "content_days"
+        ],
+        "properties": {
+          "facts_days": {
+            "type": "integer"
+          },
+          "content_days": {
+            "type": "integer"
+          }
+        }
+      },
+      "BackupStatus": {
+        "type": "object",
+        "required": [
+          "backup_id",
+          "state",
+          "started_ns",
+          "completed_ns",
+          "catalog_generation",
+          "accepted_seq",
+          "object_key"
+        ],
+        "properties": {
+          "backup_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "state": {
+            "type": "string"
+          },
+          "started_ns": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "completed_ns": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "catalog_generation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "accepted_seq": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "object_key": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "RateCard": {
+        "type": "object",
+        "required": [
+          "scope",
+          "provider",
+          "model",
+          "currency",
+          "version",
+          "effective_from_ns",
+          "input_per_million",
+          "output_per_million",
+          "cache_read_per_million",
+          "cache_write_per_million"
+        ],
+        "properties": {
+          "scope": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "effective_from_ns": {
+            "type": "string"
+          },
+          "input_per_million": {
+            "type": "string"
+          },
+          "output_per_million": {
+            "type": "string"
+          },
+          "cache_read_per_million": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cache_write_per_million": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "RateCardRequest": {
+        "type": "object",
+        "required": [
+          "provider",
+          "model",
+          "currency",
+          "version",
+          "effective_from_ns",
+          "input_per_million",
+          "output_per_million"
+        ],
+        "properties": {
+          "provider": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "effective_from_ns": {
+            "type": "string"
+          },
+          "input_per_million": {
+            "type": "string"
+          },
+          "output_per_million": {
+            "type": "string"
+          },
+          "cache_read_per_million": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cache_write_per_million": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "AuditReceipt": {
+        "type": "object",
+        "required": [
+          "seq",
+          "actor_key",
+          "kind",
+          "target",
+          "created_at"
+        ],
+        "properties": {
+          "seq": {
+            "type": "string"
+          },
+          "actor_key": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string"
+          }
+        }
+      },
+      "UsageRow": {
+        "type": "object",
+        "required": [
+          "provider",
+          "model",
+          "calls",
+          "errors",
+          "tokens",
+          "latency_p50_ms",
+          "latency_p95_ms",
+          "rate_version",
+          "currency",
+          "spend",
+          "missing"
+        ],
+        "properties": {
+          "provider": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "calls": {
+            "type": "string"
+          },
+          "errors": {
+            "type": "string"
+          },
+          "tokens": {
+            "type": "object",
+            "required": [
+              "input",
+              "output",
+              "cache_read",
+              "cache_write"
+            ],
+            "properties": {
+              "input": {
+                "type": "object",
+                "required": [
+                  "sum",
+                  "known",
+                  "eligible"
+                ],
+                "properties": {
+                  "sum": {
+                    "type": "string"
+                  },
+                  "known": {
+                    "type": "string"
+                  },
+                  "eligible": {
+                    "type": "string"
+                  }
+                }
+              },
+              "output": {
+                "type": "object",
+                "required": [
+                  "sum",
+                  "known",
+                  "eligible"
+                ],
+                "properties": {
+                  "sum": {
+                    "type": "string"
+                  },
+                  "known": {
+                    "type": "string"
+                  },
+                  "eligible": {
+                    "type": "string"
+                  }
+                }
+              },
+              "cache_read": {
+                "type": "object",
+                "required": [
+                  "sum",
+                  "known",
+                  "eligible"
+                ],
+                "properties": {
+                  "sum": {
+                    "type": "string"
+                  },
+                  "known": {
+                    "type": "string"
+                  },
+                  "eligible": {
+                    "type": "string"
+                  }
+                }
+              },
+              "cache_write": {
+                "type": "object",
+                "required": [
+                  "sum",
+                  "known",
+                  "eligible"
+                ],
+                "properties": {
+                  "sum": {
+                    "type": "string"
+                  },
+                  "known": {
+                    "type": "string"
+                  },
+                  "eligible": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "latency_p50_ms": {
+            "type": "object",
+            "required": [
+              "value",
+              "unit",
+              "status",
+              "reason",
+              "numerator",
+              "measured_n",
+              "eligible_n",
+              "method"
+            ],
+            "properties": {
+              "value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "unit": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "reason": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "numerator": {
+                "type": "string"
+              },
+              "measured_n": {
+                "type": "string"
+              },
+              "eligible_n": {
+                "type": "string"
+              },
+              "method": {
+                "type": "string"
+              }
+            }
+          },
+          "latency_p95_ms": {
+            "type": "object",
+            "required": [
+              "value",
+              "unit",
+              "status",
+              "reason",
+              "numerator",
+              "measured_n",
+              "eligible_n",
+              "method"
+            ],
+            "properties": {
+              "value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "unit": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "reason": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "numerator": {
+                "type": "string"
+              },
+              "measured_n": {
+                "type": "string"
+              },
+              "eligible_n": {
+                "type": "string"
+              },
+              "method": {
+                "type": "string"
+              }
+            }
+          },
+          "rate_version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "currency": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "spend": {
+            "type": "object",
+            "required": [
+              "status",
+              "known_subtotal",
+              "known",
+              "eligible"
+            ],
+            "properties": {
+              "status": {
+                "type": "string"
+              },
+              "known_subtotal": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "known": {
+                "type": "string"
+              },
+              "eligible": {
+                "type": "string"
+              }
+            }
+          },
+          "missing": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "ToolRequester": {
+        "type": "object",
+        "required": [
+          "provider",
+          "model",
+          "linked",
+          "requested",
+          "observed",
+          "not_observed",
+          "other",
+          "observed_errors"
+        ],
+        "properties": {
+          "provider": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "linked": {
+            "type": "boolean"
+          },
+          "requested": {
+            "type": "string"
+          },
+          "observed": {
+            "type": "string"
+          },
+          "not_observed": {
+            "type": "string"
+          },
+          "other": {
+            "type": "string"
+          },
+          "observed_errors": {
+            "type": "string"
+          }
+        }
+      },
+      "ToolReport": {
+        "type": "object",
+        "required": [
+          "name",
+          "requested",
+          "observed",
+          "not_observed",
+          "other",
+          "observed_errors",
+          "not_observed_reasons",
+          "requesters"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "requested": {
+            "type": "string"
+          },
+          "observed": {
+            "type": "string"
+          },
+          "not_observed": {
+            "type": "string"
+          },
+          "other": {
+            "type": "string"
+          },
+          "observed_errors": {
+            "type": "string"
+          },
+          "not_observed_reasons": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "requesters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ToolRequester"
+            }
+          }
+        }
+      },
+      "SearchRequest": {
+        "type": "object",
+        "required": [
+          "namespace_ids",
+          "query",
+          "mode"
+        ],
+        "properties": {
+          "namespace_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "query": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "cursor": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/api/v1/overview": {
+      "get": {
+        "summary": "Overview",
+        "responses": {
+          "200": {
+            "description": "Overview",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases": {
+      "get": {
+        "summary": "Cases",
+        "responses": {
+          "200": {
+            "description": "Cases",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Case"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/namespaces": {
+      "get": {
+        "summary": "Namespaces",
+        "responses": {
+          "200": {
+            "description": "Namespaces",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Namespace"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/health/data": {
+      "get": {
+        "summary": "Data health",
+        "responses": {
+          "200": {
+            "description": "Data health",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/DataHealth"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "namespace_ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "style": "form",
+            "explode": true
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/search": {
+      "post": {
+        "summary": "Lexical search",
+        "responses": {
+          "200": {
+            "description": "Lexical search",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/SearchResult"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SearchRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/exports": {
+      "post": {
+        "summary": "Create an export job",
+        "responses": {
+          "200": {
+            "description": "Create an export job",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ExportJob"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/exports/{job_id}/download": {
+      "get": {
+        "summary": "Download a completed export"
+      }
+    },
+    "/api/v1/exports/{job_id}/cancel": {
+      "post": {
+        "summary": "Cancel an export and delete its artifact"
+      }
+    },
+    "/api/v1/jobs/{job_id}": {
+      "get": {
+        "summary": "Job status",
+        "responses": {
+          "200": {
+            "description": "Job status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ExportJob"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/snapshots": {
+      "post": {
+        "summary": "Materialize a frozen snapshot",
+        "responses": {
+          "200": {
+            "description": "Frozen snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["data", "meta"],
+                  "properties": {
+                    "data": { "type": "object" },
+                    "meta": { "$ref": "#/components/schemas/Meta" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/snapshots/{id}": {
+      "get": {
+        "summary": "Read a frozen snapshot",
+        "responses": {
+          "200": {
+            "description": "Frozen snapshot membership",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["data", "meta"],
+                  "properties": {
+                    "data": { "type": "object" },
+                    "meta": { "$ref": "#/components/schemas/Meta" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/oidc-bindings": {
+      "post": {
+        "summary": "Bind an OIDC subject to the caller tenant",
+        "responses": {
+          "200": {
+            "description": "OIDC binding",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["data", "meta"],
+                  "properties": {
+                    "data": { "type": "object" },
+                    "meta": { "$ref": "#/components/schemas/Meta" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/query": {
+      "post": {
+        "summary": "Structured query",
+        "responses": {
+          "200": {
+            "description": "Structured query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/QueryResult"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/content/{hash}": {
+      "get": {
+        "summary": "Content",
+        "responses": {
+          "200": {
+            "description": "Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Content"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases/{case_id}": {
+      "get": {
+        "summary": "Case",
+        "responses": {
+          "200": {
+            "description": "Case",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CaseDetail"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases/{case_id}/spans": {
+      "get": {
+        "summary": "Spans",
+        "responses": {
+          "200": {
+            "description": "Spans",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Span"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases/{case_id}/graph": {
+      "get": {
+        "summary": "Graph",
+        "responses": {
+          "200": {
+            "description": "Graph",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Graph"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/keys": {
+      "get": {
+        "summary": "List keys for the admin tenant",
+        "responses": {
+          "200": {
+            "description": "List keys for the admin tenant",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ApiKey"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a key and return its secret once",
+        "responses": {
+          "200": {
+            "description": "Create a key and return its secret once",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CreatedKey"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateKeyRequest"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Revoke a key in the admin tenant",
+        "responses": {
+          "200": {
+            "description": "Revoke a key in the admin tenant",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/KeyRevocation"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevokeKeyRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/deletions": {
+      "post": {
+        "summary": "Delete a case",
+        "responses": {
+          "200": {
+            "description": "Delete a case",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/DeletionResult"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeletionRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/keys/revoke": {
+      "post": {
+        "summary": "Revoke a key",
+        "responses": {
+          "200": {
+            "description": "Revoke a key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/KeyRevocation"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevokeKeyRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/retention": {
+      "post": {
+        "summary": "Set fact and content retention",
+        "responses": {
+          "200": {
+            "description": "Set fact and content retention",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/RetentionPolicy"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RetentionRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/retention/drop": {
+      "post": {
+        "summary": "Drop expired span days",
+        "responses": {
+          "200": {
+            "description": "Drop expired span days",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/SpanDrop"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/purge": {
+      "post": {
+        "summary": "Purge expired content bodies",
+        "responses": {
+          "200": {
+            "description": "Purge expired content bodies",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/BodyPurge"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/gc": {
+      "post": {
+        "summary": "Remove unreferenced content markers",
+        "responses": {
+          "200": {
+            "description": "Remove unreferenced content markers",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/MarkerGc"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/console/sessions": {
+      "post": {
+        "summary": "Issue a one-time console login",
+        "responses": {
+          "200": {
+            "description": "Issue a one-time console login",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ConsoleLogin"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/backup": {
+      "get": {
+        "summary": "Latest catalog backup",
+        "responses": {
+          "200": {
+            "description": "Latest catalog backup",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/BackupStatus"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/rate-cards": {
+      "get": {
+        "summary": "List tenant rate cards",
+        "responses": {
+          "200": {
+            "description": "List tenant rate cards",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/RateCard"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create or replace a tenant rate card",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RateCardRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Create or replace a tenant rate card",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/RateCard"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/audit": {
+      "get": {
+        "summary": "List admin audit receipts for the caller tenant",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List admin audit receipts for the caller tenant",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AuditReceipt"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/usage": {
+      "get": {
+        "summary": "Model usage, rate-card version, and missing price coverage",
+        "parameters": [
+          {
+            "name": "namespace_ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "style": "form",
+            "explode": true
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Model usage, rate-card version, and missing price coverage",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/UsageRow"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tools": {
+      "get": {
+        "summary": "Requested, observed, and not-observed tools",
+        "parameters": [
+          {
+            "name": "namespace_ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "style": "form",
+            "explode": true
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Requested, observed, and not-observed tools",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ToolReport"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

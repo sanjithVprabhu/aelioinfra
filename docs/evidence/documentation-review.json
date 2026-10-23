@@ -1,0 +1,128 @@
+{
+  "review_date": "2026-10-21",
+  "scope": "Documentation consistency and fixture integrity only; no runtime build/test or performance qualification.",
+  "markdown_files_reviewed": 25,
+  "local_links_checked": 146,
+  "broken_local_links": [],
+  "fenced_examples": [
+    {
+      "source": "docs/05-queries-and-dashboards.md",
+      "format": "json",
+      "status": "pass"
+    },
+    {
+      "source": "docs/05-queries-and-dashboards.md",
+      "format": "json",
+      "status": "pass"
+    },
+    {
+      "source": "docs/11-specifications.md",
+      "format": "json",
+      "status": "pass"
+    },
+    {
+      "source": "docs/11-specifications.md",
+      "format": "toml",
+      "status": "pass"
+    }
+  ],
+  "declared_acceptance_ids": 46,
+  "unknown_acceptance_references": {},
+  "pinned_contract_files": [
+    {
+      "path": "contracts/aelioscope-0.2/fixtures/canonical/jcs.json",
+      "sha256": "672f1bb04187e38c6df876b73b75341c19a15d925181d559bba0c3a380b8a750",
+      "matches_manifest": true,
+      "valid_json": true
+    },
+    {
+      "path": "contracts/aelioscope-0.2/fixtures/canonical/seed-vectors.json",
+      "sha256": "eb4d72420c2af267cdf489b63a3d73610d0552a1fa018b91dca282fe18852ee0",
+      "matches_manifest": true,
+      "valid_json": true
+    },
+    {
+      "path": "contracts/aelioscope-0.2/fixtures/config.json",
+      "sha256": "2ccd32d1a0ce73199e1ee8bc23e633704458fb41763d9e608f57afc256e24331",
+      "matches_manifest": true,
+      "valid_json": true
+    },
+    {
+      "path": "contracts/aelioscope-0.2/fixtures/envelopes/corpus.json",
+      "sha256": "c81f58e02462a4edbc50c347e772f3ee001cdd0bf57e70e3066a4c94c7d27ff3",
+      "matches_manifest": true,
+      "valid_json": true
+    },
+    {
+      "path": "contracts/aelioscope-0.2/fixtures/providers/echo-equivalence.json",
+      "sha256": "3406b2a2147879561f52f740f6f7d0f62d6ab87a02d253a01b48632dad3be0a2",
+      "matches_manifest": true,
+      "valid_json": true
+    },
+    {
+      "path": "contracts/aelioscope-0.2/fixtures/redaction/default-v1.json",
+      "sha256": "1d0d3b79290259153b6aa05d80329dfe6dd022d774e296fef5d3d4918559a10d",
+      "matches_manifest": true,
+      "valid_json": true
+    },
+    {
+      "path": "contracts/aelioscope-0.2/fixtures/streams/sse.json",
+      "sha256": "35fbea2221368a1365e9d6b2e27ab0625393839dca5154cc4016085b0f9a33db",
+      "matches_manifest": true,
+      "valid_json": true
+    },
+    {
+      "path": "contracts/aelioscope-0.2/fixtures/usage/usage.json",
+      "sha256": "ffc8be13a02a114b052e85206591fc47b4b0a904ebd95e367a653afef29519b7",
+      "matches_manifest": true,
+      "valid_json": true
+    },
+    {
+      "path": "contracts/aelioscope-0.2/schema/0.2/fields.json",
+      "sha256": "036d6f5cbb3853ec5a3795bccf4ac9702b64181e7575c5d22dd3b3959e5cfb59",
+      "matches_manifest": true,
+      "valid_json": true
+    }
+  ],
+  "cached_core_crate_manifests": [
+    {
+      "name": "datafusion",
+      "version": "55.2.0",
+      "rust_version": "1.94.0",
+      "manifest_sha256": "73d25272543e223b38019d9875cf068d2a9780f7f513a6b72478c03fb4f8c61f"
+    },
+    {
+      "name": "arrow",
+      "version": "59.3.1",
+      "rust_version": "1.85",
+      "manifest_sha256": "34ef564dc8bb4711b03c0e6130f4fef62d4ff665cd107d50d38803541ab618b5"
+    },
+    {
+      "name": "parquet",
+      "version": "59.3.1",
+      "rust_version": "1.85",
+      "manifest_sha256": "add93fb674f40ad2f0bce2f464e628658c10a326c8b9f36576abc210898a5cf8"
+    },
+    {
+      "name": "redb",
+      "version": "4.4.0",
+      "rust_version": "1.90",
+      "manifest_sha256": "166260ee2670a42b951ed387a38b3d30b467219faae2d0966376c13500637257"
+    },
+    {
+      "name": "object_store",
+      "version": "0.14.2",
+      "rust_version": "1.85",
+      "manifest_sha256": "1bba30ee29fa5b971fbeafa181ff8c5b7ce8b10e5794ba87ec8a60b1d0e12cd4"
+    },
+    {
+      "name": "opentelemetry-proto",
+      "version": "0.33.1",
+      "rust_version": "1.75.0",
+      "manifest_sha256": "92661c2551cf58b61a71e74c1049f7caa7c3867c56107642d92830cd30fb3cf6"
+    }
+  ],
+  "full_dependency_build_run": false,
+  "historical_source_suites_rerun": false,
+  "status": "pass"
+}

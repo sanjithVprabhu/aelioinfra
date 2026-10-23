@@ -1,0 +1,67 @@
+[server]
+listen = "127.0.0.1:4318"
+base_path = ""
+dev_insecure_http = true
+trusted_proxies = []
+cors_allowed_origins = []
+shutdown_drain_s = 3
+
+[storage]
+data_dir = "/tmp/aelioinfra"
+mode = "local"
+shard_id = "shard-0001"
+quick_repair = true
+disk_reserve_stop_pct = 20
+disk_reserve_alert_pct = 30
+cache_max_bytes = "1GiB"
+
+[ingest]
+max_wire_bytes = "16MiB"
+max_expanded_bytes = "32MiB"
+max_records = 8192
+admission_past_window = "24h"
+admission_future_skew = "10m"
+identity_window_days = 3
+accept_unknown_aelio_attributes = true
+supported_schema_versions = ["0.2"]
+writer_group_max_ms = 5
+writer_group_max_bytes = "4MiB"
+backfill_past_window = "720h"
+backfill_quota = 1000
+
+[segments]
+seal_max_age = "30s"
+seal_max_bytes = "128MiB"
+seal_max_rows = 500000
+l1_min_files = 32
+l1_max_age = "15m"
+
+[query]
+interactive_timeout = "15s"
+export_timeout = "5m"
+memory_global = "8GiB"
+memory_per_query = "1GiB"
+max_concurrent = 10
+max_concurrent_per_tenant = 2
+max_scan_bytes = "2GiB"
+max_result_rows = 10000
+
+[retention]
+facts_days = 30
+content_days = 7
+
+[backup]
+catalog_interval = "5m"
+keep = 288
+
+# Optional loopback analyst SQL. Absent or empty listen leaves the listener off.
+# [sql]
+# listen = "127.0.0.1:5433"
+
+# Optional console OIDC. Every field is required when the section is present.
+# [oidc]
+# issuer = "https://idp.example"
+# client_id = "aelio-console"
+# audience = "aelio-console"
+# client_secret = "replace-me"
+# jwks_path = "/etc/aelioinfra/jwks.json"

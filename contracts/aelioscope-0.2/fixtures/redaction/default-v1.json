@@ -1,0 +1,48 @@
+{
+  "policy": "default-v1",
+  "note": "Patterns use the common subset of Python re (compiled with re.ASCII) and ECMAScript RegExp without the u flag (fixed-width lookbehind only, \\b is ASCII, no \\s/\\w/\\d). Rules apply in order; each rule runs over the output of the previous rule. A validator, when present, must accept the matched text or the match is kept unchanged. prefix_group rules have exactly two groups (prefix)(value); only the value is replaced. prefilter is a necessary condition (same flags): when it does not match the current text the rule cannot match and is skipped.",
+  "failure_marker": "[REDACTION_FAILED]",
+  "sensitive_keys": ["password", "passwd", "secret", "client_secret", "api_key", "apikey", "access_token", "refresh_token", "auth_token", "authorization", "private_key", "token"],
+  "sensitive_key_replacement": "[SECRET]",
+  "rules": [
+    {"name": "openai_key", "marker": "[SECRET]", "prefilter": "sk-", "pattern": "sk-(?:ant-|proj-)?[A-Za-z0-9_-]{16,}", "flags": ""},
+    {"name": "aws_access_key", "marker": "[SECRET]", "prefilter": "AKIA", "pattern": "\\bAKIA[0-9A-Z]{16}\\b", "flags": ""},
+    {"name": "github_token", "marker": "[SECRET]", "prefilter": "gh[pousr]_", "pattern": "\\bgh[pousr]_[A-Za-z0-9]{20,}\\b", "flags": ""},
+    {"name": "slack_token", "marker": "[SECRET]", "prefilter": "xox[baprs]-", "pattern": "\\bxox[baprs]-[A-Za-z0-9-]{10,}", "flags": ""},
+    {"name": "google_api_key", "marker": "[SECRET]", "prefilter": "AIza", "pattern": "\\bAIza[0-9A-Za-z_-]{35}", "flags": ""},
+    {"name": "jwt", "marker": "[SECRET]", "prefilter": "eyJ", "pattern": "\\beyJ[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{8,}", "flags": ""},
+    {"name": "bearer", "marker": "[SECRET]", "prefilter": "[Bb]earer ", "pattern": "\\b([Bb]earer )([A-Za-z0-9._~+/=-]{16,})", "flags": "", "prefix_group": true},
+    {"name": "key_value_secret", "marker": "[SECRET]", "prefilter": "[:=]", "pattern": "\\b((?:api[_-]?key|secret|password|passwd|access[_-]?token)[\"']?[ \\t]{0,3}[:=][ \\t]{0,3}[\"']?)((?!\\[)[^ \\t\\r\\n\\f\\v\"',;]{6,})", "flags": "i", "prefix_group": true},
+    {"name": "email", "marker": "[EMAIL]", "prefilter": "@", "pattern": "[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}", "flags": ""},
+    {"name": "card", "marker": "[CARD]", "prefilter": "[0-9]", "pattern": "(?<![0-9])[0-9](?:[ -]?[0-9]){12,18}(?![0-9])", "flags": "", "validator": "luhn"},
+    {"name": "phone_plus", "marker": "[PHONE]", "prefilter": "\\+[0-9]", "pattern": "\\+[0-9](?:[ .-]?[0-9]){7,14}(?![0-9])", "flags": ""},
+    {"name": "phone_grouped", "marker": "[PHONE]", "prefilter": "[0-9]", "pattern": "(?<![0-9+])\\(?[0-9]{2,5}\\)?(?:[ .-]\\(?[0-9]{2,5}\\)?){1,4}(?![0-9])", "flags": "", "validator": "digits_10_13"},
+    {"name": "phone_ten", "marker": "[PHONE]", "prefilter": "[0-9]", "pattern": "(?<![0-9])[0-9]{10}(?![0-9])", "flags": ""}
+  ],
+  "examples": [
+    {"input": "Email alice@example.com; token sk-proj-abcdefghijklmnopqrstuvwx", "output": "Email [EMAIL]; token [SECRET]"},
+    {"input": "card 4111 1111 1111 1111 please", "output": "card [CARD] please"},
+    {"input": "card 4111111111111111", "output": "card [CARD]"},
+    {"input": "call +14155552671 now", "output": "call [PHONE] now"},
+    {"input": "call 415-555-2671 now", "output": "call [PHONE] now"},
+    {"input": "call (415) 555 2671", "output": "call [PHONE]"},
+    {"input": "ring 9876543210", "output": "ring [PHONE]"},
+    {"input": "AWS AKIAABCDEFGHIJKLMNOP key", "output": "AWS [SECRET] key"},
+    {"input": "Authorization: Bearer abcdefghijklmnopqrstuvwxyz012345", "output": "Authorization: Bearer [SECRET]"},
+    {"input": "password=hunter2hunter2", "output": "password=[SECRET]"},
+    {"input": "\"api_key\": \"zz-very-secret-value\"", "output": "\"api_key\": \"[SECRET]\""},
+    {"input": "ghp_abcdefghijklmnopqrstuvwxyz0123", "output": "[SECRET]"},
+    {"input": "Email [EMAIL]; token [SECRET]", "output": "Email [EMAIL]; token [SECRET]"},
+    {"input": "Chennai: 31 C, sunny. Pune: 26 C, cloudy.", "output": "Chennai: 31 C, sunny. Pune: 26 C, cloudy."}
+  ],
+  "negative_examples": [
+    "order 1234567890123",
+    "order number 98765432109876543",
+    "invoice 4111111111111112",
+    "date 2026-10-05 and time 18:06",
+    "What is the weather in Chennai and Pune?",
+    "{\"city\":\"Chennai\",\"condition\":\"sunny\",\"temp_c\":31}",
+    "version 1.2.3 build 456",
+    "Hello, தமிழ் ☀️"
+  ]
+}

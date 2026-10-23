@@ -1,0 +1,229 @@
+   Compiling ll-format v0.1.0 (/tmp/aelioinfra-review-20261021/astrolobe/crates/ll-format)
+   Compiling ll-text v0.1.0 (/tmp/aelioinfra-review-20261021/astrolobe/crates/ll-text)
+   Compiling ll-index v0.1.0 (/tmp/aelioinfra-review-20261021/astrolobe/crates/ll-index)
+   Compiling ll-graph v0.1.0 (/tmp/aelioinfra-review-20261021/astrolobe/crates/ll-graph)
+   Compiling ll-cost v0.1.0 (/tmp/aelioinfra-review-20261021/astrolobe/crates/ll-cost)
+   Compiling ll-catalog v0.1.0 (/tmp/aelioinfra-review-20261021/astrolobe/crates/ll-catalog)
+   Compiling ll-wal v0.1.0 (/tmp/aelioinfra-review-20261021/astrolobe/crates/ll-wal)
+   Compiling ll-engine v0.1.0 (/tmp/aelioinfra-review-20261021/astrolobe/crates/ll-engine)
+   Compiling ll-query v0.1.0 (/tmp/aelioinfra-review-20261021/astrolobe/crates/ll-query)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.85s
+     Running unittests src/lib.rs (/tmp/aelioinfra-review-20261021/astrolobe/target/debug/deps/ll_engine-9d54e8837855de0c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/engine.rs (/tmp/aelioinfra-review-20261021/astrolobe/target/debug/deps/engine-040ebaaccb9dd89d)
+
+running 2 tests
+test flush_writes_a_vss_file ... ok
+test writes_survive_recovery ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/memtable.rs (/tmp/aelioinfra-review-20261021/astrolobe/target/debug/deps/memtable-8fe99df04dff7d37)
+
+running 3 tests
+test delete_creates_a_tombstone ... ok
+test scan_returns_live_rows_in_order ... ok
+test versions_are_visible_by_snapshot_lsn ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/sim.rs (/tmp/aelioinfra-review-20261021/astrolobe/target/debug/deps/sim-499cfc31585244e2)
+
+running 1 test
+test simulation_matches_oracle_across_seeds has been running for over 60 seconds
+test simulation_matches_oracle_across_seeds ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 71.85s
+
+     Running unittests src/lib.rs (/tmp/aelioinfra-review-20261021/astrolobe/target/debug/deps/ll_format-ce0b7fe89414de08)
+
+running 6 tests
+test checksum::tests::known_vectors ... ok
+test checksum::tests::single_bit_flip_changes_crc ... ok
+test column::tests::chunk_page_crc_detects_corruption ... ok
+test column::tests::chunk_roundtrip_i64_multipage ... ok
+test column::tests::empty_column_has_no_pages ... ok
+test column::tests::chunk_roundtrip_utf8_with_nulls ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/columns.rs (/tmp/aelioinfra-review-20261021/astrolobe/target/debug/deps/columns-8096c051ed2b41f2)
+
+running 5 tests
+test multipage_roundtrip_and_zone_map_count ... ok
+test detects_column_page_corruption_via_section_crc ... ok
+test roundtrip_with_nulls ... ok
+test zone_map_minmax_and_null_count ... ok
+test roundtrip_all_scalar_types ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/corruption.rs (/tmp/aelioinfra-review-20261021/astrolobe/target/debug/deps/corruption-d4b565525417d69d)
+
+running 3 tests
+test detects_bad_end_magic ... ok
+test detects_translation_section_corruption ... ok
+test detects_footer_corruption ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/fuzz.rs (/tmp/aelioinfra-review-20261021/astrolobe/target/debug/deps/fuzz-efa68f15c17e7bcf)
+
+running 3 tests
+test read_file_never_panics_on_truncation ... ok
+test read_file_never_panics_on_random_bytes ... ok
+test read_file_never_panics_on_mutated_valid_files ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+     Running tests/roundtrip.rs (/tmp/aelioinfra-review-20261021/astrolobe/target/debug/deps/roundtrip-570e1a562dde1f13)
+
+running 3 tests
+test rejects_translation_length_mismatch ... ok
+test roundtrip_empty ... ok
+test roundtrip_with_rows ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/vectors.rs (/tmp/aelioinfra-review-20261021/astrolobe/target/debug/deps/vectors-81d5ec09b1f9174d)
+
+running 6 tests
+test rejects_wrong_dimension ... ok
+test centroid_zone_map ... ok
+test empty_vector_column_preserves_dim ... ok
+test roundtrip_f32_vectors ... ok
+test multipage_vectors_have_per_page_centroids ... ok
+test roundtrip_vectors_with_nulls ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (/tmp/aelioinfra-review-20261021/astrolobe/target/debug/deps/ll_query-d46f6fe4af4c632a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cost_strategy.rs (/tmp/aelioinfra-review-20261021/astrolobe/target/debug/deps/cost_strategy-f665d9a28a43b4df)
+
+running 2 tests
+test nonselective_filter_uses_postfilter ... ok
+test selective_filter_triggers_prefilter_and_exact_recall ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cross_file_graph.rs (/tmp/aelioinfra-review-20261021/astrolobe/target/debug/deps/cross_file_graph-56b9cfcea4111f6c)
+
+running 1 test
+test traversal_follows_edges_across_segments ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/cross_source_versioning.rs (/tmp/aelioinfra-review-20261021/astrolobe/target/debug/deps/cross_source_versioning-c21471d2469d66e9)
+
+running 3 tests
+test deleted_after_flush_does_not_resurface_from_segment ... ok
+test updated_after_flush_uses_the_new_version_not_the_stale_segment_copy ... ok
+test delete_survives_a_second_flush ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/file_source.rs (/tmp/aelioinfra-review-20261021/astrolobe/target/debug/deps/file_source-cc998991a464032b)
+
+running 1 test
+test query_a_flushed_file_across_all_modalities ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/hybrid.rs (/tmp/aelioinfra-review-20261021/astrolobe/target/debug/deps/hybrid-d3475443e71cd1d5)
+
+running 3 tests
+test graph_constraint_in_hybrid_query ... ok
+test scalar_filter_and_table_isolation ... ok
+test hybrid_query_spans_memtable_and_segments ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/mutations.rs (/tmp/aelioinfra-review-20261021/astrolobe/target/debug/deps/mutations-ff1eacc53406d7aa)
+
+running 8 tests
+test delete_is_a_noop_for_unknown_or_already_deleted_rows ... ok
+test update_returns_false_for_a_deleted_row ... ok
+test delete_removes_a_memtable_row_from_results ... ok
+test delete_removes_a_flushed_row_from_results ... ok
+test update_changes_values_and_supersedes_the_segment_copy ... ok
+test new_writes_after_compaction_still_supersede ... ok
+test compaction_survives_reopen ... ok
+test compaction_drops_tombstones_and_preserves_live_rows ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/post_filter_recall.rs (/tmp/aelioinfra-review-20261021/astrolobe/target/debug/deps/post_filter_recall-c9c98ab3d0383b58)
+
+running 1 test
+test post_filter_keeps_high_recall_at_moderate_selectivity ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.35s
+
+     Running tests/read_your_writes.rs (/tmp/aelioinfra-review-20261021/astrolobe/target/debug/deps/read_your_writes-30ca6f7429b789b1)
+
+running 4 tests
+test scalar_access_respects_snapshot ... ok
+test graph_traversal_sees_recent_writes ... ok
+test vector_search_sees_recent_writes_and_mvcc ... ok
+test text_search_sees_recent_writes_and_deletes ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/recovery.rs (/tmp/aelioinfra-review-20261021/astrolobe/target/debug/deps/recovery-2747cc03ba61873f)
+
+running 2 tests
+test reopen_recovers_segment_rows_and_wal_tail_once ... ok
+test reopen_continues_row_ids_and_flushes_again ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running unittests src/lib.rs (/tmp/aelioinfra-review-20261021/astrolobe/target/debug/deps/ll_wal-105cec635a8d62c9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/wal.rs (/tmp/aelioinfra-review-20261021/astrolobe/target/debug/deps/wal-6e997638bdc99457)
+
+running 5 tests
+test empty_wal_replays_to_nothing ... ok
+test append_and_replay_roundtrip ... ok
+test replay_stops_at_torn_tail ... ok
+test replay_stops_at_first_crc_mismatch ... ok
+test open_append_truncates_torn_tail_and_continues ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Doc-tests ll_engine
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ll_format
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ll_query
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ll_wal
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
