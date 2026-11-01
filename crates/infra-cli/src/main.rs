@@ -27,11 +27,11 @@ async fn main() {
             }
         }
         Some("serve") => {
-            let path = config_arg(&mut args);
+            let (path, _) = take_config(args.collect());
             run_server(path).await;
         }
-        Some("admin") => admin(args),
-        Some("inspect") => inspect(args),
+        Some("admin") => admin(args.collect()),
+        Some("inspect") => inspect(args.collect()),
         Some("catalog") => catalog_cmd(args),
         _ => {
             eprintln!(
@@ -42,14 +42,18 @@ async fn main() {
     }
 }
 
-fn config_arg(args: &mut impl Iterator<Item = String>) -> PathBuf {
+fn take_config(mut args: Vec<String>) -> (PathBuf, Vec<String>) {
     let mut path = None;
-    while let Some(arg) = args.next() {
+    let mut rest = Vec::with_capacity(args.len());
+    let mut iter = args.drain(..);
+    while let Some(arg) = iter.next() {
         if arg == "--config" {
-            path = args.next().map(PathBuf::from);
+            path = iter.next().map(PathBuf::from);
+        } else {
+            rest.push(arg);
         }
     }
-    path.expect("--config")
+    (path.expect("--config"), rest)
 }
 
 async fn run_server(path: PathBuf) {
@@ -76,8 +80,9 @@ async fn run_server(path: PathBuf) {
     }
 }
 
-fn admin(mut args: impl Iterator<Item = String>) {
-    let path = config_arg(&mut args);
+fn admin(args: Vec<String>) {
+    let (path, rest) = take_config(args);
+    let mut args = rest.into_iter();
     let cmd = args.next().unwrap_or_else(|| "help".into());
     let text = std::fs::read_to_string(path).expect("config");
     let config = Config::from_toml(&text).expect("config");
@@ -201,8 +206,8 @@ fn catalog_cmd(mut args: impl Iterator<Item = String>) {
     }
 }
 
-fn inspect(mut args: impl Iterator<Item = String>) {
-    let path = config_arg(&mut args);
+fn inspect(args: Vec<String>) {
+    let (path, _) = take_config(args);
     let text = std::fs::read_to_string(path).expect("config");
     let config = Config::from_toml(&text).expect("config");
     let catalog = Catalog::open(
