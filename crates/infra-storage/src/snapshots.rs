@@ -124,11 +124,14 @@ fn snapshot_path(catalog: &Catalog, id: &str) -> PathBuf {
 
 fn random_id() -> Result<[u8; 16], StoreError> {
     let mut bytes = [0u8; 16];
-    getrandom(&mut bytes)?;
+    fill_random(&mut bytes)?;
     Ok(bytes)
 }
 
-fn getrandom(bytes: &mut [u8]) -> Result<(), StoreError> {
+/// Fills `bytes` from the OS CSPRNG via `/dev/urandom`, which exists on both
+/// Linux and macOS (unlike `libc::getrandom`, which is Linux-only).
+/// `read_exact` retries on EINTR and errors on a short read.
+pub(crate) fn fill_random(bytes: &mut [u8]) -> Result<(), StoreError> {
     let mut file = fs::File::open("/dev/urandom")?;
     use std::io::Read;
     file.read_exact(bytes)?;
