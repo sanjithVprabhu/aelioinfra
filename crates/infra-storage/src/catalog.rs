@@ -7103,27 +7103,8 @@ fn host_roles(kind: u8) -> Option<Vec<String>> {
 
 fn random_32() -> Result<[u8; 32], StoreError> {
     let mut secret = [0u8; 32];
-    let mut filled = 0;
-    while filled < secret.len() {
-        let read = unsafe {
-            libc::getrandom(
-                secret[filled..].as_mut_ptr().cast(),
-                secret.len() - filled,
-                0,
-            )
-        };
-        if read < 0 {
-            let err = std::io::Error::last_os_error();
-            if err.raw_os_error() == Some(libc::EINTR) {
-                continue;
-            }
-            return Err(StoreError::Unavailable(format!("random bytes: {err}")));
-        }
-        if read == 0 {
-            return Err(StoreError::Unavailable("random bytes: empty read".into()));
-        }
-        filled += read as usize;
-    }
+    crate::snapshots::fill_random(&mut secret)
+        .map_err(|err| StoreError::Unavailable(format!("random bytes: {err}")))?;
     Ok(secret)
 }
 
